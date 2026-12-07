@@ -261,14 +261,11 @@ section > .container > h2.text-center::after { margin-left: auto; margin-right: 
 .hero-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* Phones: the photo here is image4 (not mirrored: people on the left, garden chairs on the
    right; see the <picture> in index.html). The text is as wide as the screen, so the whole photo
-   is shaded evenly. The cut shows the house, the garden chairs and the flowers; the people,
-   further left in the photo, are left out here so that no text lies over their faces. */
+   is shaded evenly. The owner asked for the cut to start at the photo's left edge, not at its
+   centre, so the fountain, the flowers and the people show (the text lies over them here). */
 @media (max-width: 767.98px) {
-  .hero-photo { object-position: 58% 50%; }
+  .hero-photo { object-position: 0 50%; }
   .hero-bg::after { background: linear-gradient(180deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .5) 100%); }
-}
-@media (min-width: 576px) and (max-width: 767.98px) {
-  .hero-photo { object-position: 100% 50%; }   /* wider cut: end at the photo's right edge */
 }
 /* From md: text on the left, people on the right. The shade is strongest (65%) under the text
    and gone before the people. */
