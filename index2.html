@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2e7d32">
+    <meta name="description"
+        content="La Fundación Remanso de Nuestros Viejos brinda cuidado, protección y acompañamiento a adultos mayores en Marinilla, Antioquia.">
+    <!-- Redesign draft of index.html (see issues/prd.md). Not for search engines: delete this
+         line when this page replaces index.html. -->
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://elremansodenuestrosviejos.org/">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+    <title>Fundación El Remanso de Nuestros Viejos</title>
+    <!-- How the link looks when shared on WhatsApp, Facebook or X. The words repeat the title and
+         description above; the image needs its full address. -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:site_name" content="Fundación Remanso de Nuestros Viejos">
+    <meta property="og:url" content="https://elremansodenuestrosviejos.org/">
+    <meta property="og:title" content="Fundación El Remanso de Nuestros Viejos">
+    <meta property="og:description"
+        content="La Fundación Remanso de Nuestros Viejos brinda cuidado, protección y acompañamiento a adultos mayores en Marinilla, Antioquia.">
+    <meta property="og:image" content="https://elremansodenuestrosviejos.org/assets/images/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt"
+        content="Una familia de visita posa frente a la casa de techo de teja y corredores con flores">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- The foundation's data for search engines. Every value is also written on the page:
+         if the NIT, address, phones or email change there, change them here too. -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "NGO",
+        "name": "Fundación Remanso de Nuestros Viejos",
+        "url": "https://elremansodenuestrosviejos.org/",
+        "logo": "https://elremansodenuestrosviejos.org/assets/images/logo.png",
+        "image": "https://elremansodenuestrosviejos.org/assets/images/share.jpg",
+        "description": "La Fundación Remanso de Nuestros Viejos brinda cuidado, protección y acompañamiento a adultos mayores en Marinilla, Antioquia.",
+        "foundingDate": "1988",
+        "taxID": "800.056.695-1",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Vereda La Milagrosa, Km 10 vía Marinilla – El Peñol",
+            "addressLocality": "Marinilla",
+            "addressRegion": "Antioquia",
+            "addressCountry": "CO"
+        },
+        "telephone": [
+            "+573136525841",
+            "+576045624969"
+        ],
+        "email": "remansodenuestrosviejos@gmail.com"
+    }
+    </script>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <!-- "integrity" makes the browser refuse the file if it is not exactly Bootstrap 5.3.3.
+         If the version changes, copy the new values from getbootstrap.com. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/site2.css">
+    <!-- The hero photo starts downloading at once. Keep this list equal to the hero's <source>. -->
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+        imagesrcset="assets/images/web/People-480.webp 480w, assets/images/web/People-800.webp 800w, assets/images/web/People-1000.webp 1000w"
+        imagesizes="100vw">
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#menu">
+
+    <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+    <!-- Callout quote, phones and tablets: a strip above the sticky header, so it scrolls away and
+         the header stays short. From lg the copy in the middle of the navbar is shown instead. -->
+    <aside class="d-lg-none" aria-label="Lema de la fundación">
+        <p class="bg-primary text-white text-center fst-italic small mb-0 py-2 px-3">«Dignidad, amor y compañía
+            para nuestros adultos mayores en Marinilla, Antioquia.»</p>
+    </aside>
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg bg-white border-bottom border-primary border-3" aria-label="Principal">
+            <div class="container flex-lg-wrap">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold text-wrap" href="#bienvenido">
+                    <picture>
+                        <source type="image/webp" srcset="assets/images/web/logo-nav.webp">
+                        <img src="assets/images/logo-sm.png" width="131" height="112" alt="" class="logo-nav">
+                    </picture>
+                    <span>Fundación Remanso<br>de Nuestros Viejos</span>
+                </a>
+                <!-- Callout quote, desktop: centered between the brand and the Wompi button -->
+                <p class="navbar-quote d-none d-lg-block text-center fst-italic mb-0 mx-3">«Dignidad, amor y compañía
+                    para nuestros adultos mayores en Marinilla, Antioquia.»</p>
+                <!-- Wompi payment button, top row (tablets and desktop). Phones get the copy inside #menu.
+                     Both use the same payment link as the #donar-wompi section (see the comment there). -->
+                <a class="btn btn-wompi rounded-pill d-none d-md-inline-flex align-items-center gap-2 ms-auto me-2 me-lg-0"
+                    href="https://checkout.wompi.co/l/REEMPLAZAR-ID" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon-heart flex-shrink-0" width="20" height="20" aria-hidden="true" focusable="false"><use href="#icono-corazon"></use></svg>
+                    <span>Donar Ahora</span>
+                    <img src="assets/images/wompi-logo.png" width="445" height="110" alt="con Wompi" class="wompi-logo">
+                </a>
+                <button class="navbar-toggler py-2" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                    aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav mx-lg-auto gap-lg-1">
+                        <li class="nav-item"><a class="nav-link" href="#bienvenido">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#quienes-somos">Quiénes Somos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#nuestra-sede">Nuestra Sede</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#aldea-da-vida">Espirales de vida</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#done-aqui">Cómo Ayudar (Plan Padrino)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contactenos">Contacto</a></li>
+                    </ul>
+                    <!-- Wompi payment button, phone copy (shown in the opened menu) -->
+                    <a class="btn btn-wompi rounded-pill d-inline-flex d-md-none align-items-center gap-2 my-2"
+                        href="https://checkout.wompi.co/l/REEMPLAZAR-ID" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon-heart flex-shrink-0" width="20" height="20" aria-hidden="true" focusable="false"><use href="#icono-corazon"></use></svg>
+                        <span>Donar Ahora</span>
+                        <img src="assets/images/wompi-logo.png" width="445" height="110" alt="con Wompi"
+                            class="wompi-logo">
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido">
+        <!--
+          Hero. The photo (People.jpg: image4 mirrored, so the people sit on the right) is the
+          background of the whole section at every width, under a black shade, with white text on
+          top. The <div class="hero-bg"> comes after the text in the code but is drawn behind it.
+          The photo shows visitors' faces: confirm consent with the client before this page goes
+          live.
+        -->
+        <section id="bienvenido" class="hero-section">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <p class="hero-eyebrow mb-2">Bienvenido!</p>
+                    <h1 class="hero-title">Un verdadero hogar donde florecen los años dorados</h1>
+                    <p class="lead mb-0">Desde 1988 acogemos, cuidamos y llenamos de vida a más de 70 adultos mayores
+                        vulnerables en un entorno campestre rodeado de naturaleza, respeto y calor humano.</p>
+                    <div class="d-flex flex-column flex-sm-row flex-wrap gap-3 mt-4">
+                        <!-- The donate button shows only on phones (below md): from md the header
+                             already has "Donar Ahora" in view, so the hero does not repeat it. -->
+                        <a class="btn btn-donate btn-lg rounded-pill text-nowrap px-4 d-md-none" href="#done-aqui">Ser
+                            Padrino / Donar</a>
+                        <a class="btn btn-light btn-lg rounded-pill text-nowrap px-4"
+                            href="#nuestra-sede">Conocer Nuestra Sede</a>
+                    </div>
+                    <!-- Reassurance next to the first donate button (same words as the footer) -->
+                    <p class="hero-note small mt-3 mb-0">Entidad sin ánimo de lucro · NIT 800.056.695-1</p>
+                </div>
+            </div>
+            <div class="hero-bg">
+                <picture>
+                    <source type="image/webp"
+                        srcset="assets/images/web/People-480.webp 480w, assets/images/web/People-800.webp 800w, assets/images/web/People-1000.webp 1000w"
+                        sizes="100vw">
+                    <img src="assets/images/People.jpg" width="1000" height="600"
+                        alt="Visitantes y residentes conversan en el corredor de la casa, junto a una fuente rodeada de flores rojas"
+                        class="hero-photo" fetchpriority="high">
+                </picture>
+            </div>
+        </section>
+
+        <!-- White band with cream cards: it sits between the hero photo and a cream section -->
+        <section id="cifras" class="section-pad bg-white">
+            <div class="container">
+                <h2 class="text-primary text-center mb-4">Cifras que hablan</h2>
+                <div class="row row-cols-2 row-cols-lg-4 g-3 g-lg-4">
+                    <div class="col">
+                        <div class="card h-100 border-0 bg-primary-subtle text-center">
+                            <div class="card-body">
+                                <p class="stat-value display-5 fw-bold text-primary mb-2">+35</p>
+                                <p class="stat-text mb-0">Años sembrando amor y cuidado integral (Desde 1988).</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 border-0 bg-primary-subtle text-center">
+                            <div class="card-body">
+                                <p class="stat-value display-5 fw-bold text-primary mb-2">70</p>
+                                <p class="stat-text mb-0">Adultos Mayores atendidos permanentemente con calidad y dignidad.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 border-0 bg-primary-subtle text-center">
+                            <div class="card-body">
+                                <p class="stat-value display-5 fw-bold text-primary mb-2">100%</p>
+                                <p class="stat-text mb-0">Enfoque Social: Atención a población vulnerable y sin red de apoyo.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 border-0 bg-primary-subtle text-center">
+                            <div class="card-body">
+                                <p class="stat-value stat-words fw-bold text-primary mb-2">Entorno Campestre</p>
+                                <p class="stat-text mb-0">Espacios verdes diseñados para el bienestar físico y espiritual.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quienes-somos" class="section-pad bg-primary-subtle">
+            <div class="container">
+                <h2 class="text-primary mb-3">Quiénes somos: nuestra historia y vocación</h2>
+
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-md-7">
+                        <p class="lead text-primary-emphasis mb-4">Nacidos de la solidaridad y el amor por los más
+                            vulnerables</p>
+                        <p>En 1988, Monseñor Francisco Hernández Giraldo, conmovido por el abandono de los más
+                            desprotegidos, donó su propia finca para dar refugio a cuatro abuelitos. Ese gesto de
+                            compasión sembró la semilla de lo que hoy es la Fundación Remanso de Nuestros Viejos.</p>
+                        <p class="mb-0">Hoy operamos bajo el marco de las leyes gerontológicas colombianas (Leyes 1251
+                            de 2008, 1276 de 2009, 1315 de 2009 y Res. 8333 de 2004), respaldados por un equipo humano
+                            interdisciplinario de gerontólogos, cuidadores y voluntarios comprometidos con devolverle la
+                            sonrisa a quienes ya lo dieron todo por la sociedad.</p>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="ratio ratio-4x3">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="assets/images/web/image18-480.webp 480w, assets/images/web/image18-800.webp 800w, assets/images/web/image18-1200.webp 1200w"
+                                    sizes="(min-width: 1400px) 540px, (min-width: 768px) 40vw, 100vw">
+                                <img src="assets/images/image18.jpg" width="1200" height="900"
+                                    alt="Vista aérea del conjunto de edificios de techo de teja, patios y jardines rodeados de colinas verdes"
+                                    class="media-rounded object-fit-cover shadow-sm" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                    </div>
+                </div>
+                <!-- The full "Historia" text (it was its own section). It opens in place; nothing is
+                     loaded or hidden from search engines. The label "Leer nuestra historia" is the
+                     only text added here. -->
+                <details class="history-details mt-4">
+                    <summary>Leer nuestra historia</summary>
+                    <div class="row g-4 align-items-center mt-1">
+                        <div class="col-md-7">
+                            <p>Monseñor Francisco Hernández Giraldo, líder carismático, con especial sensibilidad hacia los
+                                más pobres entre los pobres y en ellos los ancianos abandonados, funda el Remanso de
+                                Nuestros Viejos en 1.988.</p>
+                            <p>La fundación inicia labores con cuatro ancianos, en una finca de su propiedad, que donó para
+                                los ancianos más necesitados.</p>
+                            <p>Desde entonces ha venido creciendo y mejorando su infraestructura en el marco de las Leyes
+                                1251 de 2008, 1276 de 2009, 1315 de 2009 y resolución 8333 de 2004 que regulan la prestación
+                                de servicios Gerontológicos en Colombia, actualmente se tiene una capacidad instalada para
+                                atender 50 adultos Mayores de ambos sexos, lo que se ha logrado con planes de mejoramiento
+                                que día a día se implementan contando con la solidaridad de empresas y personas de gran
+                                corazón.</p>
+                            <p>Está liderada por un nutrido grupo de Gerontólog@s y otros profesionales, quienes prestan su
+                                servicio como Voluntarios, además cuenta con una planta de cargos según el requerimiento,
+                                vinculados mediante contrato laboral y por prestación de servicios.</p>
+                        </div>
+                        <div class="col-md-5">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="assets/images/web/image5-480.webp 480w, assets/images/web/image5-800.webp 800w, assets/images/web/image5-960.webp 960w"
+                                    sizes="(min-width: 1400px) 540px, (min-width: 768px) 40vw, 100vw">
+                                <img src="assets/images/image5.jpg" width="960" height="960"
+                                    alt="Grupo de personas posando sonrientes en el jardín del hogar, con un perro en primer plano"
+                                    class="img-fluid media-rounded shadow-sm" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                    </div>
+                </details>
+                <div class="row row-cols-1 row-cols-lg-3 g-4 mt-4">
+                    <div class="col">
+                        <div class="card h-100">
+                            <div class="card-body d-flex align-items-start gap-3">
+                                <span class="card-icon" aria-hidden="true">
+                                    <svg width="34" height="34" focusable="false">
+                                        <use href="#icono-hogar"></use>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <h3 class="card-title h4 text-primary">Nuestra Misión</h3>
+                                    <p class="card-text">Ser un refugio contra la soledad y el abandono, garantizando a los
+                                        adultos mayores un hogar cálido donde el afecto, la salud y la ocupación diaria les
+                                        brinden dignidad, paz y motivación para vivir plenamente.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100">
+                            <div class="card-body d-flex align-items-start gap-3">
+                                <span class="card-icon" aria-hidden="true">
+                                    <svg width="34" height="34" focusable="false">
+                                        <use href="#icono-mayor"></use>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <h3 class="card-title h4 text-primary">Nuestra Visión</h3>
+                                    <p class="card-text">Consolidarnos como un modelo líder de atención gerontológica
+                                        integral y encuentro intergeneracional, donde nuestros mayores sean maestros de
+                                        sabiduría y constructores de valores para niños y jóvenes.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100">
+                            <div class="card-body d-flex align-items-start gap-3">
+                                <span class="card-icon" aria-hidden="true">
+                                    <svg width="34" height="34" focusable="false">
+                                        <use href="#icono-cuidado"></use>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <h3 class="card-title h4 text-primary">Nuestra Filosofía</h3>
+                                    <p class="card-text">La pedagogía del amor: cuidar no es solo asistir necesidades
+                                        básicas de salud y alimentación; es escuchar, abrazar, recrear y sanar el alma.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The message of the foundation's poster, as text, with the founder's portrait. It was
+                     a section of its own; the owner moved it here, to the end of Quiénes somos. It keeps
+                     the id "aldea-da-vida" so the menu link "Espirales de vida" still jumps to it. The
+                     words are the poster's, typed as they were ("esta" without accent). -->
+                <!-- White panel: the portrait file has a white background, which would show as a box
+                     on this cream section -->
+                <div id="aldea-da-vida" class="founder-panel bg-white mt-5 p-4 p-lg-5">
+                    <div class="row justify-content-center align-items-center g-4 g-lg-5">
+                        <div class="col-md-7 order-md-2">
+                            <blockquote class="founder-quote mb-0">
+                                <p class="fs-3 fst-italic lh-sm mb-0">«En las manos de nuestros viejos esta el amor y la
+                                    sabiduría, en las de nuestros niños y jóvenes el futuro de un país en paz, Y en ti,
+                                    la solidaridad que ellos necesitan.»</p>
+                            </blockquote>
+                        </div>
+                        <div class="col-8 col-sm-6 col-md-4 order-md-1">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="assets/images/web/image22a-480.webp 480w, assets/images/web/image22a-769.webp 769w"
+                                    sizes="(min-width: 1400px) 440px, (min-width: 768px) 33vw, (min-width: 576px) 50vw, 67vw">
+                                <img src="assets/images/image22a.jpg" width="769" height="725"
+                                    alt="Monseñor Francisco Hernández Giraldo" class="img-fluid d-block mx-auto"
+                                    loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nuestra-sede" class="section-pad bg-white">
+            <div class="container">
+                <h2 class="text-primary mb-3">Nuestra sede: «Aldea Da Vida»</h2>
+
+                <!--
+                  Three blocks. On phones and tablets they stack: text, photo, map. From lg the text
+                  and the map share the left half and the photo fills the right half (.sede-grid in
+                  css/site2.css).
+                -->
+                <div class="sede-grid">
+                    <div class="sede-text">
+                        <p class="lead text-primary-emphasis mb-4">Un santuario de tranquilidad en Marinilla, Antioquia
+                        </p>
+                        <p>A tan solo 15 minutos del casco urbano de Marinilla (Km 10 vía Marinilla – El Peñol, Vereda
+                            La Milagrosa), el Remanso ofrece:</p>
+                        <ul class="feature-list list-unstyled mb-0">
+                            <li><strong class="text-primary-emphasis">Amplitud y
+                                    accesibilidad:</strong> Corredores espaciosos y seguros diseñados para la movilidad
+                                asistida.</li>
+                            <li><strong class="text-primary-emphasis">Zonas verdes y
+                                    jardines:</strong> Terapias al aire libre, aire puro y contacto diario con la
+                                naturaleza.</li>
+                            <li><strong class="text-primary-emphasis">Paz y salud
+                                    holística:</strong> Ambientes pensados para estimular la vitalidad física, mental y
+                                espiritual de nuestros residentes.</li>
+                        </ul>
+                    </div>
+
+                    <!--
+                      Photos: only the first one shows on the page; pressing it opens all of them
+                      in the <dialog> below, with previous and next buttons. The script at the
+                      bottom of the page reads this list, so to add, remove or reorder photos edit
+                      only this list (the first <li> is the cover and keeps the "Ver más fotos"
+                      label). The caption in the dialog is the photo's alt text.
+                      Photos 2 and 3 show people's faces: confirm consent with the client.
+                    -->
+                    <ul id="fotos-sede" class="sede-photos list-unstyled mb-0">
+                        <li>
+                            <button type="button" class="photo-thumb">
+                                <span class="visually-hidden">Ampliar foto:</span>
+                                <span class="ratio ratio-4x3 d-block">
+                                    <picture>
+                                        <source type="image/webp"
+                                            srcset="assets/images/web/image1-480.webp 480w, assets/images/web/image1-800.webp 800w, assets/images/web/image1-1200.webp 1200w"
+                                            sizes="(min-width: 1400px) 624px, (min-width: 992px) 47vw, (min-width: 576px) 94vw, 100vw">
+                                        <img src="assets/images/image1.jpg" width="1200" height="900"
+                                            alt="Vista aérea del hogar campestre: un edificio alargado de techo de teja rodeado de jardines, setos y colinas verdes"
+                                            class="object-fit-cover" loading="lazy" decoding="async">
+                                    </picture>
+                                </span>
+                                <!-- The label shows twice, at the top and at the bottom of the photo. The top
+                                 copy is hidden from screen readers so they hear it once. -->
+                            <span class="photo-more photo-more-top" aria-hidden="true">Ver más fotos</span>
+                            <span class="photo-more">Ver más fotos</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="photo-thumb">
+                                <span class="visually-hidden">Ampliar foto:</span>
+                                <span class="ratio ratio-4x3 d-block">
+                                    <picture>
+                                        <source type="image/webp"
+                                            srcset="assets/images/web/image2-480.webp 480w, assets/images/web/image2-800.webp 800w, assets/images/web/image2-1200.webp 1200w"
+                                            sizes="(min-width: 1400px) 320px, (min-width: 768px) 25vw, 50vw">
+                                        <img src="assets/images/image2.jpg" width="1200" height="900"
+                                            alt="Dos residentes sonríen sentados en una banca del jardín, bajo una buganvilia en flor"
+                                            class="object-fit-cover" loading="lazy" decoding="async">
+                                    </picture>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="photo-thumb">
+                                <span class="visually-hidden">Ampliar foto:</span>
+                                <span class="ratio ratio-4x3 d-block">
+                                    <picture>
+                                        <source type="image/webp"
+                                            srcset="assets/images/web/image21-480.webp 480w, assets/images/web/image21-800.webp 800w, assets/images/web/image21-1200.webp 1200w"
+                                            sizes="(min-width: 1400px) 320px, (min-width: 768px) 25vw, 50vw">
+                                        <img src="assets/images/image21.jpg" width="1200" height="900"
+                                            alt="Una familia de visita posa frente a la casa de techo de teja y corredores con flores"
+                                            class="object-fit-cover" loading="lazy" decoding="async">
+                                    </picture>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="photo-thumb">
+                                <span class="visually-hidden">Ampliar foto:</span>
+                                <span class="ratio ratio-4x3 d-block">
+                                    <picture>
+                                        <source type="image/webp"
+                                            srcset="assets/images/web/image15-480.webp 480w, assets/images/web/image15-800.webp 800w, assets/images/web/image15-1024.webp 1024w"
+                                            sizes="(min-width: 1400px) 320px, (min-width: 768px) 25vw, 50vw">
+                                        <img src="assets/images/image15.jpg" width="1024" height="768"
+                                            alt="Corredor del segundo piso con techo de madera, barandas, materas colgantes y vista al jardín"
+                                            class="object-fit-cover" loading="lazy" decoding="async">
+                                    </picture>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="photo-thumb">
+                                <span class="visually-hidden">Ampliar foto:</span>
+                                <span class="ratio ratio-4x3 d-block">
+                                    <picture>
+                                        <source type="image/webp"
+                                            srcset="assets/images/web/image14-480.webp 480w, assets/images/web/image14-800.webp 800w, assets/images/web/image14-1200.webp 1200w"
+                                            sizes="(min-width: 1400px) 320px, (min-width: 768px) 25vw, 50vw">
+                                        <img src="assets/images/image14.jpg" width="1200" height="900"
+                                            alt="Vista aérea de un patio empedrado con una fuente, rodeado por los techos de teja del hogar y con personas sentadas"
+                                            class="object-fit-cover" loading="lazy" decoding="async">
+                                    </picture>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="photo-thumb">
+                                <span class="visually-hidden">Ampliar foto:</span>
+                                <span class="ratio ratio-4x3 d-block">
+                                    <picture>
+                                        <source type="image/webp"
+                                            srcset="assets/images/web/image6-480.webp 480w, assets/images/web/image6-800.webp 800w, assets/images/web/image6-1200.webp 1200w"
+                                            sizes="(min-width: 1400px) 320px, (min-width: 768px) 25vw, 50vw">
+                                        <img src="assets/images/image6.jpg" width="1200" height="900"
+                                            alt="Casa de una planta con techo de teja y corredor adornado con materas de flores, al atardecer"
+                                            class="object-fit-cover" loading="lazy" decoding="async">
+                                    </picture>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="photo-thumb">
+                                <span class="visually-hidden">Ampliar foto:</span>
+                                <span class="ratio ratio-4x3 d-block">
+                                    <picture>
+                                        <source type="image/webp"
+                                            srcset="assets/images/web/image19-480.webp 480w, assets/images/web/image19-800.webp 800w, assets/images/web/image19-1024.webp 1024w"
+                                            sizes="(min-width: 1400px) 320px, (min-width: 768px) 25vw, 50vw">
+                                        <img src="assets/images/image19.jpg" width="1024" height="768"
+                                            alt="Zona verde con una mesa y sillas blancas, un macizo de flores y un kiosco al fondo"
+                                            class="object-fit-cover" loading="lazy" decoding="async">
+                                    </picture>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="photo-thumb">
+                                <span class="visually-hidden">Ampliar foto:</span>
+                                <span class="ratio ratio-4x3 d-block">
+                                    <picture>
+                                        <source type="image/webp"
+                                            srcset="assets/images/web/image11-480.webp 480w, assets/images/web/image11-800.webp 800w, assets/images/web/image11-1024.webp 1024w"
+                                            sizes="(min-width: 1400px) 320px, (min-width: 768px) 25vw, 50vw">
+                                        <img src="assets/images/image11.jpg" width="1024" height="768"
+                                            alt="Casa de dos pisos con techo de teja, detrás de plantas de hojas rojizas y un prado verde"
+                                            class="object-fit-cover" loading="lazy" decoding="async">
+                                    </picture>
+                                </span>
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Map: small and secondary. .map-frame sets its shape in css/site2.css. -->
+                    <div id="mapa" class="sede-map">
+                        <div
+                            class="ratio map-frame border media-rounded overflow-hidden bg-white shadow-sm">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3966.413637294217!2d-75.2846919!3d6.2090475!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e441feb496d1a07%3A0x8096e8d75688e76f!2sAsilo%20El%20Remanso%20de%20Nuestros%20Viejos!5e0!3m2!1ses!2sco!4v1790003029741!5m2!1ses!2sco"
+                                title="Mapa de ubicación de la Fundación Remanso de Nuestros Viejos"
+                                class="border-0" allowfullscreen loading="lazy"
+                                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 mt-2">
+                            <a class="btn btn-outline-primary btn-sm py-2"
+                                href="https://maps.app.goo.gl/XptEvz6xncc6BhEy6" target="_blank"
+                                rel="noopener noreferrer">Abrir en Google Maps</a>
+                            <a class="btn btn-outline-primary btn-sm py-2"
+                                href="https://waze.com/ul?ll=6.2090475,-75.2846919&amp;navigate=yes" target="_blank"
+                                rel="noopener noreferrer">Abrir en Waze</a>
+                        </div>
+                    </div>
+                </div>
+
+                <dialog id="visor-fotos" class="photo-dialog" aria-label="Fotos de la sede">
+                    <button type="button" class="photo-close btn btn-light rounded-circle shadow" data-visor="cerrar"
+                        aria-label="Cerrar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <figure class="m-0">
+                        <picture>
+                            <source id="visor-fuente" type="image/webp"
+                                srcset="assets/images/web/image2-480.webp 480w, assets/images/web/image2-800.webp 800w, assets/images/web/image2-1200.webp 1200w"
+                                sizes="(min-width: 1140px) 1088px, 96vw">
+                            <img id="visor-imagen" src="assets/images/image2.jpg" width="1200" height="900"
+                                alt="Dos residentes sonríen sentados en una banca del jardín, bajo una buganvilia en flor"
+                                loading="lazy" decoding="async">
+                        </picture>
+                        <figcaption class="photo-bar">
+                            <button type="button" class="photo-step btn btn-outline-primary rounded-circle"
+                                data-visor="anterior" aria-label="Foto anterior">
+                                <span aria-hidden="true">&lsaquo;</span>
+                            </button>
+                            <span class="flex-grow-1 text-center" aria-live="polite">
+                                <span id="visor-cuenta" class="d-block fw-bold text-primary">1 de 8</span>
+                                <span id="visor-texto" class="photo-caption d-block">Dos residentes sonríen sentados en una banca del jardín, bajo una buganvilia en flor</span>
+                            </span>
+                            <button type="button" class="photo-step btn btn-outline-primary rounded-circle"
+                                data-visor="siguiente" aria-label="Foto siguiente">
+                                <span aria-hidden="true">&rsaquo;</span>
+                            </button>
+                        </figcaption>
+                    </figure>
+                </dialog>
+            </div>
+        </section>
+
+        <section id="done-aqui" class="section-pad bg-primary-subtle">
+            <div class="container">
+                <!-- WhatsApp icon (Bootstrap Icons, MIT), defined once and reused by the three buttons below with <use> -->
+                <svg class="d-none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <symbol id="icono-whatsapp" viewBox="0 0 16 16" fill="currentColor">
+                        <path
+                            d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
+                    </symbol>
+                    <!-- Three icons for the Misión, Visión and Filosofía cards, from Tabler Icons 3.56
+                         (tabler.io/icons, MIT licence, free to use): home-heart, old, heart-handshake.
+                         They take the color of the text around them. To change one, copy the <path>
+                         lines of another Tabler "outline" icon here. -->
+                    <symbol id="icono-hogar" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12l-9 -9l-9 9h2v7a2 2 0 0 0 2 2h6" />
+                        <path d="M9 21v-6a2 2 0 0 1 2 -2h2c.39 0 .754 .112 1.061 .304" />
+                        <path d="M19 21.5l2.518 -2.58a1.74 1.74 0 0 0 0 -2.413a1.627 1.627 0 0 0 -2.346 0l-.168 .172l-.168 -.172a1.627 1.627 0 0 0 -2.346 0a1.74 1.74 0 0 0 0 2.412l2.51 2.59l0 -.009" />
+                    </symbol>
+                    <symbol id="icono-mayor" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 21l-1 -4l-2 -3v-6" />
+                        <path d="M5 14l-1 -3l4 -3l3 2l3 .5" />
+                        <path d="M6 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                        <path d="M7 17l-2 4" />
+                        <path d="M16 21v-8.5a1.5 1.5 0 0 1 3 0v.5" />
+                    </symbol>
+                    <symbol id="icono-cuidado" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
+                        <path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" />
+                        <path d="M12.5 15.5l2 2" />
+                        <path d="M15 13l2 2" />
+                    </symbol>
+                    <!-- Heart for the donate buttons (Bootstrap Icons, MIT). It replaced the emoji, which
+                         looked different on every phone. Its red comes from .icon-heart in css/site2.css. -->
+                    <symbol id="icono-corazon" viewBox="0 0 16 16" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314" />
+                    </symbol>
+                </svg>
+                <h2 class="text-primary mb-4">Cómo ayudar: sé parte del Remanso</h2>
+
+                <!--
+                  WhatsApp buttons (Plan Padrino, Proyectos and Voluntario): the number is not defined yet.
+                  TEST NUMBER: the three wa.me links below and the floating button use 573001234567, the
+                  example number from this comment, at the owner's request (2026-12-07). It is not the
+                  foundation's number: replace it in those four links before this page goes live.
+                  Original instruction:
+                  Replace REEMPLAZAR-CELULAR in the three wa.me links below with the WhatsApp number in
+                  international format, digits only (57 + the 10-digit cell number, for example 573001234567).
+                -->
+                <!-- Three options side by side from lg, at the same level, so the visitor can compare
+                     them: green header of equal height, intro, list, and the button pinned to the
+                     bottom of the card. They stack below lg. -->
+                <!-- Each option's header has a round portrait cut from the old poster's photo strip
+                     (assets/images/image22b.jpg; the cuts are web/opcion-a.jpg, -b and -c). They are
+                     illustrative photos, not residents. -->
+                <div class="row row-cols-1 row-cols-lg-3 g-4">
+                    <div class="col">
+                        <div class="card h-100">
+                            <div
+                                class="card-header option-header bg-primary text-white py-3 d-flex align-items-center">
+                                <img src="assets/images/web/opcion-a.jpg" width="199" height="199"
+                                    alt="Rostro de un adulto mayor que sonríe con ternura" class="option-photo" loading="lazy" decoding="async">
+                                <h3 class="h4 mb-0">
+                                    <span class="d-block fs-6 fw-normal mb-1">Opción A</span>
+                                    Plan Padrino
+                                    <span class="d-block fs-6 fw-normal mt-1">«Adopta el corazón de un abuelito»</span>
+                                </h3>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <p>Muchos de nuestros residentes carecen de familia o de recursos para solventar sus
+                                    cuidados diarios. Al vincularte al Plan Padrino, apadrinas a un adulto mayor
+                                    asegurando su estadía digna, medicación, nutrición y afecto.</p>
+                                <!--
+                                  The four levels, all visible: the visitor picks one (the first is
+                                  picked to start with) and then presses "Vincularme al Plan Padrino",
+                                  which opens WhatsApp with the picked level in the message
+                                  (data-mensaje; the script at the bottom of the page does it).
+                                  The client gave the first sentence of the message; the ending that
+                                  names the level was added here and is unconfirmed.
+                                  They are radio buttons (one choice only) drawn as a round check mark.
+                                  To start on another level, move the word "checked" to it.
+                                -->
+                                <fieldset class="level-list mb-4">
+                                    <legend class="visually-hidden">Nivel del Plan Padrino</legend>
+                                    <label class="level-row">
+                                        <input class="level-input" type="radio" name="nivel-padrino" checked
+                                            data-mensaje="Hola, quiero ser parte del Plan Padrino del Remanso de Nuestros Viejos como Padrino Amor ($50.000 COP al mes)">
+                                        <span class="level-check" aria-hidden="true"></span>
+                                        <span>
+                                            <strong class="d-block text-primary-emphasis">Padrino Amor</strong>
+                                            <span class="d-block fw-bold text-primary">$50.000 COP / mes</span>
+                                            <span class="level-detail d-block">Suplementos nutricionales, pañales y artículos de aseo personal.</span>
+                                        </span>
+                                    </label>
+                                    <label class="level-row">
+                                        <input class="level-input" type="radio" name="nivel-padrino"
+                                            data-mensaje="Hola, quiero ser parte del Plan Padrino del Remanso de Nuestros Viejos como Padrino Salud ($100.000 COP al mes)">
+                                        <span class="level-check" aria-hidden="true"></span>
+                                        <span>
+                                            <strong class="d-block text-primary-emphasis">Padrino Salud</strong>
+                                            <span class="d-block fw-bold text-primary">$100.000 COP / mes</span>
+                                            <span class="level-detail d-block">Medicamentos, atención médica especializada y terapias cognitivas.</span>
+                                        </span>
+                                    </label>
+                                    <label class="level-row">
+                                        <input class="level-input" type="radio" name="nivel-padrino"
+                                            data-mensaje="Hola, quiero ser parte del Plan Padrino del Remanso de Nuestros Viejos como Padrino Hogar ($200.000 COP al mes)">
+                                        <span class="level-check" aria-hidden="true"></span>
+                                        <span>
+                                            <strong class="d-block text-primary-emphasis">Padrino Hogar</strong>
+                                            <span class="d-block fw-bold text-primary">$200.000 COP / mes</span>
+                                            <span class="level-detail d-block">Alimentación completa, cuidados integrales y sostenimiento mensual.</span>
+                                        </span>
+                                    </label>
+                                    <label class="level-row">
+                                        <input class="level-input" type="radio" name="nivel-padrino"
+                                            data-mensaje="Hola, quiero ser parte del Plan Padrino del Remanso de Nuestros Viejos con un Aporte Libre">
+                                        <span class="level-check" aria-hidden="true"></span>
+                                        <span>
+                                            <strong class="d-block text-primary-emphasis">Aporte Libre</strong>
+                                            <span class="d-block fw-bold text-primary">Elige tu monto</span>
+                                            <span class="level-detail d-block">Toda semilla de generosidad marca una gran diferencia.</span>
+                                        </span>
+                                    </label>
+                                </fieldset>
+                                <a id="boton-padrino" class="btn btn-primary btn-lg mt-auto d-flex align-items-center justify-content-center gap-2"
+                                    href="https://wa.me/573001234567?text=Hola%2C%20quiero%20ser%20parte%20del%20Plan%20Padrino%20del%20Remanso%20de%20Nuestros%20Viejos"
+                                    target="_blank" rel="noopener noreferrer"><svg class="icon-whatsapp flex-shrink-0"
+                                        width="24" height="24" aria-hidden="true" focusable="false">
+                                        <use href="#icono-whatsapp"></use>
+                                    </svg><span>Vincularme al Plan Padrino</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100">
+                            <div
+                                class="card-header option-header bg-primary text-white py-3 d-flex align-items-center">
+                                <img src="assets/images/web/opcion-b.jpg" width="198" height="198"
+                                    alt="Un joven con sombrero de paja en el campo" class="option-photo" loading="lazy" decoding="async">
+                                <h3 class="h4 mb-0">
+                                    <span class="d-block fs-6 fw-normal mb-1">Opción B</span>
+                                    Proyectos de infraestructura y dotación
+                                </h3>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <p>Nos esforzamos a diario por mantener nuestras instalaciones seguras y cómodas. Puedes
+                                    donar en especie o apoyar económicamente proyectos prioritarios como:</p>
+                                <ul class="list-group list-group-flush mb-4">
+                                    <li class="list-group-item px-0"><strong
+                                            class="d-block text-primary-emphasis">Dotación médica y ortopédica</strong>
+                                        Camas hospitalarias, sillas de ruedas, barandas de seguridad y colchones
+                                        antiescaras.</li>
+                                    <li class="list-group-item px-0"><strong
+                                            class="d-block text-primary-emphasis">Adecuación locativa</strong> Pisos
+                                        antideslizantes, iluminación LED, techos y pintura de dormitorios.</li>
+                                    <li class="list-group-item px-0"><strong
+                                            class="d-block text-primary-emphasis">Huerta y áreas comunes</strong>
+                                        Herramientas para la huerta terapéutica, mesas para manualidades y silletería
+                                        ergonómica.</li>
+                                </ul>
+                                <a class="btn btn-primary btn-lg mt-auto d-flex align-items-center justify-content-center gap-2"
+                                    href="https://wa.me/573001234567?text=Hola%2C%20quiero%20apoyar%20un%20proyecto%20del%20Remanso%20de%20Nuestros%20Viejos"
+                                    target="_blank" rel="noopener noreferrer"><svg class="icon-whatsapp flex-shrink-0"
+                                        width="24" height="24" aria-hidden="true" focusable="false">
+                                        <use href="#icono-whatsapp"></use>
+                                    </svg><span>Quiero Apoyar un Proyecto</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100">
+                            <div
+                                class="card-header option-header bg-primary text-white py-3 d-flex align-items-center">
+                                <img src="assets/images/web/opcion-c.jpg" width="188" height="188"
+                                    alt="Una niña sonríe a la cámara" class="option-photo" loading="lazy" decoding="async">
+                                <h3 class="h4 mb-0">
+                                    <span class="d-block fs-6 fw-normal mb-1">Opción C</span>
+                                    Voluntariado y talleres vitales
+                                </h3>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <p>El tiempo y el talento son las donaciones más valiosas para nuestros viejos.</p>
+                                <ul class="list-group list-group-flush mb-4">
+                                    <li class="list-group-item px-0"><strong
+                                            class="d-block text-primary-emphasis">Profesionales de la salud</strong>
+                                        Médicos, fisioterapeutas, psicólogos, enfermeros y odontólogos.</li>
+                                    <li class="list-group-item px-0"><strong
+                                            class="d-block text-primary-emphasis">Cultura y recreación</strong> Músicos,
+                                        artesanos, talleristas de lectura, baile o manualidades.</li>
+                                    <li class="list-group-item px-0"><strong
+                                            class="d-block text-primary-emphasis">Acompañamiento
+                                            intergeneracional</strong> Grupos estudiantiles y juveniles para tardes de
+                                        diálogo, juegos de mesa y escucha activa.</li>
+                                </ul>
+                                <a class="btn btn-primary btn-lg mt-auto d-flex align-items-center justify-content-center gap-2"
+                                    href="https://wa.me/573001234567?text=Hola%2C%20quiero%20ser%20voluntario%20en%20el%20Remanso%20de%20Nuestros%20Viejos"
+                                    target="_blank" rel="noopener noreferrer"><svg class="icon-whatsapp flex-shrink-0"
+                                        width="24" height="24" aria-hidden="true" focusable="false">
+                                        <use href="#icono-whatsapp"></use>
+                                    </svg><span>Quiero ser Voluntario</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!--
+          Wompi donation section: the main call to action. A cream card on a white band.
+          It reuses client copy for the heading and the sentence under it.
+          The payment link is not active yet. To turn it on:
+            1. In comercios.wompi.co create a payment link ("link de pago") with no fixed
+               amount and multiple use, so each donor types the amount.
+            2. Replace REEMPLAZAR-ID with that link's id in the five hrefs that have it:
+               the one below, the two "Donar Ahora" buttons in the navbar, the one in the
+               footer and the donate bar near the end of the page.
+          Do not use the Wompi widget or web checkout form here: they need an integrity
+          signature made with a secret key on a server, and this site has no server.
+        -->
+        <section id="donar-wompi" class="section-pad bg-white" aria-labelledby="donar-titulo">
+            <div class="container">
+                <!-- The ask and the proof together: the donate card, and beside it (below it on phones
+                     and tablets) the foundation's legal data. #marco-legal used to be its own section. -->
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-6">
+                        <div class="donate-card card bg-primary-subtle border-0 mx-auto text-center">
+                            <div class="card-body p-4 p-md-5">
+                                <p class="lh-1 mb-3" aria-hidden="true">
+                                    <svg class="icon-heart" width="56" height="56" focusable="false">
+                                        <use href="#icono-corazon"></use>
+                                    </svg>
+                                </p>
+                                <h2 id="donar-titulo" class="h3 text-primary mb-3">Toda semilla de generosidad marca una gran
+                                    diferencia.</h2>
+                                <p class="lead mb-4">Dignidad, amor y compañía para nuestros adultos mayores en Marinilla,
+                                    Antioquia.</p>
+                                <a class="donate-btn btn btn-donate btn-lg rounded-pill px-5"
+                                    href="https://checkout.wompi.co/l/REEMPLAZAR-ID" target="_blank"
+                                    rel="noopener noreferrer">Donar Ahora</a>
+                                <p class="small text-body-secondary mt-4 mb-0">
+                                    Plataforma de pago
+                                    <img src="assets/images/wompi-logo.png" width="445" height="110" alt="Wompi"
+                                        class="wompi-logo-inline mx-1" loading="lazy" decoding="async">
+                                    · Una idea de Bancolombia
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div id="marco-legal">
+                            <h2 class="h3 text-primary mb-4">Transparencia y marco jurídico</h2>
+                            <dl class="row mb-0">
+                                <dt class="col-sm-5 text-primary">Razón Social</dt>
+                                <dd class="col-sm-7">Fundación Remanso de Nuestros Viejos</dd>
+                                <dt class="col-sm-5 text-primary">Naturaleza Jurídica</dt>
+                                <dd class="col-sm-7">Entidad Sin Ánimo de Lucro (ESAL) - Régimen Tributario Especial</dd>
+                                <dt class="col-sm-5 text-primary">NIT</dt>
+                                <dd class="col-sm-7">800.056.695-1</dd>
+                                <dt class="col-sm-5 text-primary">Registro / Inscripción No.</dt>
+                                <dd class="col-sm-7">S0500473</dd>
+                                <dt class="col-sm-5 text-primary">Supervisión / DIAN</dt>
+                                <dd class="col-sm-7">Administración DIAN Medellín</dd>
+                                <dt class="col-sm-5 text-primary">Domicilio</dt>
+                                <dd class="col-sm-7 mb-0">Marinilla, Antioquia.</dd>
+                            </dl>
+                            <!--
+                              RUT download (not active yet, so it is hidden: the PDF has not been provided).
+                              To turn it on:
+                                1. Save the foundation's RUT as assets/docs/rut.pdf
+                                2. Delete the word "hidden" from the <p> below.
+                            -->
+                            <p class="mt-4 mb-0" hidden>
+                                <a class="btn btn-outline-primary" href="assets/docs/rut.pdf" target="_blank"
+                                    rel="noopener">Ver RUT (PDF)</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="contactenos" class="border-top border-primary border-4">
+        <div class="bg-primary-subtle py-5">
+            <div class="container">
+                <div class="row g-4 g-lg-5 align-items-center text-center text-md-start">
+                    <div class="col-md-4 col-lg-3">
+                        <picture>
+                            <source type="image/webp" srcset="assets/images/web/logo-footer.webp">
+                            <img src="assets/images/logo-sm.png" width="374" height="320"
+                                alt="Fundación Remanso de Nuestros Viejos" class="logo-footer" loading="lazy"
+                                decoding="async">
+                        </picture>
+                    </div>
+                    <div class="col-md-8 col-lg-6">
+                        <h2 class="h4 text-primary mb-3">Ven a visitarnos o ponte en contacto con nosotros</h2>
+                        <address class="mb-0">
+                            <p class="mb-2">Dirección: <a class="d-inline-block py-2"
+                                    href="https://maps.app.goo.gl/UfwT2R4uTAmdFZrm8" target="_blank"
+                                    rel="noopener noreferrer">Vereda La Milagrosa, Km 10 vía Marinilla – El Peñol,
+                                    Marinilla, Antioquia.</a></p>
+                            <p class="fw-semibold text-primary-emphasis mb-0">Atención al Donante:</p>
+                            <!--
+                              WhatsApp line (hidden: the number is not defined yet). To turn it on, replace
+                              REEMPLAZAR-CELULAR in the href (57 + the 10-digit number, digits only), write the
+                              number as the link text, and delete the word "hidden". Then decide whether the
+                              "Celular" line below is still needed.
+                            -->
+                            <p class="mb-0" hidden>Celular / WhatsApp: <a class="d-inline-block py-2"
+                                    href="https://wa.me/REEMPLAZAR-CELULAR" target="_blank"
+                                    rel="noopener noreferrer">REEMPLAZAR-CELULAR</a></p>
+                            <p class="mb-0">Celular: <a class="d-inline-block py-2" href="tel:+573136525841">313 652
+                                    5841</a></p>
+                            <p class="mb-0">Teléfono fijo: <a class="d-inline-block py-2" href="tel:+576045624969">(604)
+                                    562 49 69</a></p>
+                            <p class="mb-2">Correo electrónico: <a class="d-inline-block py-2"
+                                    href="mailto:remansodenuestrosviejos@gmail.com">remansodenuestrosviejos@gmail.com</a>
+                            </p>
+                            <p class="mb-0">Horarios de visita: Lunes a domingo previa coordinación telefónica.</p>
+                        </address>
+                    </div>
+                    <!-- The menu again (same labels and order as the navbar) and the donate button,
+                         for visitors who reach the end of the page. Same payment link as the others. -->
+                    <div class="col-md-8 offset-md-4 col-lg-3 offset-lg-0">
+                        <nav aria-label="Pie de página">
+                            <ul class="list-unstyled mb-3">
+                                <li><a class="d-inline-block py-2" href="#bienvenido">Inicio</a></li>
+                                <li><a class="d-inline-block py-2" href="#quienes-somos">Quiénes Somos</a></li>
+                                <li><a class="d-inline-block py-2" href="#nuestra-sede">Nuestra Sede</a></li>
+                                <li><a class="d-inline-block py-2" href="#aldea-da-vida">Espirales de vida</a></li>
+                                <li><a class="d-inline-block py-2" href="#done-aqui">Cómo Ayudar (Plan Padrino)</a></li>
+                            </ul>
+                        </nav>
+                        <a class="btn btn-donate btn-lg rounded-pill d-inline-flex align-items-center gap-2"
+                            href="https://checkout.wompi.co/l/REEMPLAZAR-ID" target="_blank" rel="noopener noreferrer">
+                            <svg class="icon-heart flex-shrink-0" width="20" height="20" aria-hidden="true" focusable="false"><use href="#icono-corazon"></use></svg>
+                            <span>Donar Ahora</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="footer-legal bg-primary text-white py-3">
+            <div class="container text-center small">
+                © 2026 Fundación Remanso de Nuestros Viejos · Entidad sin ánimo de lucro · NIT 800.056.695-1
+            </div>
+        </div>
+    </footer>
+
+    <!--
+      Fixed actions, on top of the page while scrolling. Both are inside one <aside> so screen
+      readers find them in a landmark.
+      1. Donate bar (phones only, below md, where the header has no donate button): the script at the bottom adds the class
+         "bar-on" to the <aside> once the hero has scrolled away, and removes it while the
+         #donar-wompi section is on screen or the menu is open. Same payment link as the other
+         "Donar Ahora" buttons. Do not put the "hidden" attribute or d-* classes on it: css/site2.css
+         shows and hides it.
+      2. Floating WhatsApp button, bottom right on every screen size. While the bar is showing it
+         sits inside the bar's right end, so the two never overlap. Same REEMPLAZAR-CELULAR
+         placeholder as the other WhatsApp links; the icon is the <symbol> defined in #done-aqui.
+         It has no d-flex class on purpose, so the "hidden" attribute works on it.
+    -->
+    <aside class="fixed-actions" aria-label="Acciones rápidas">
+        <div class="donate-bar">
+            <a class="btn btn-donate rounded-pill d-flex align-items-center justify-content-center gap-2"
+                href="https://checkout.wompi.co/l/REEMPLAZAR-ID" target="_blank" rel="noopener noreferrer">
+                <svg class="icon-heart flex-shrink-0" width="20" height="20" aria-hidden="true" focusable="false"><use href="#icono-corazon"></use></svg>
+                <span>Donar Ahora</span>
+                <img src="assets/images/wompi-logo.png" width="445" height="110" alt="con Wompi" class="wompi-logo"
+                    loading="lazy" decoding="async">
+            </a>
+        </div>
+        <a class="whatsapp-float rounded-circle text-white shadow" href="https://wa.me/573001234567"
+            target="_blank" rel="noopener noreferrer" aria-label="Chatear por WhatsApp"
+            title="Chatear por WhatsApp">
+            <svg width="32" height="32" aria-hidden="true" focusable="false">
+                <use href="#icono-whatsapp"></use>
+            </svg>
+        </a>
+    </aside>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script>
+        // Links that still hold a placeholder (the Wompi link id or the WhatsApp number are not
+        // defined yet) would lead nowhere. Until the real values are written in the HTML, send
+        // those buttons to the contact section; the floating WhatsApp button stays in view and
+        // does the same (the owner wants it always visible). Nothing
+        // here needs to change when the placeholders are replaced: this stops matching by itself.
+        document.querySelectorAll('a[href*="REEMPLAZAR-"]').forEach(function (link) {
+            if (link.closest('[hidden]')) return;            // lines that are switched off anyway
+            link.setAttribute('href', '#contactenos');
+            link.removeAttribute('target');
+            link.removeAttribute('rel');
+        });
+
+        // Plan Padrino: put the picked level in the WhatsApp message of the "Vincularme al Plan
+        // Padrino" button. While the WhatsApp number is still a placeholder the button points to
+        // the contact section (see above) and is left alone.
+        (function () {
+            var levels = document.querySelectorAll('input[name="nivel-padrino"]');
+            var button = document.getElementById('boton-padrino');
+            function update() {
+                var picked = document.querySelector('input[name="nivel-padrino"]:checked');
+                var href = button.getAttribute('href');
+                if (picked && href.indexOf('https://wa.me/') === 0) {
+                    button.setAttribute('href', href.split('?')[0] + '?text=' +
+                        encodeURIComponent(picked.getAttribute('data-mensaje')));
+                }
+            }
+            levels.forEach(function (level) { level.addEventListener('change', update); });
+            update();
+        })();
+
+        // On phones, close the open menu after a link inside it is tapped
+        document.querySelectorAll('#menu a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                var menu = bootstrap.Collapse.getInstance(document.getElementById('menu'));
+                if (menu) menu.hide();
+            });
+        });
+
+        // Photo gallery (#fotos-sede): a photo opens larger in the <dialog>, with previous and next
+        // buttons, the arrow keys, and a counter. Escape closes it and the browser gives the focus
+        // back to the photo that opened it (both are built into <dialog>).
+        (function () {
+            var thumbs = Array.prototype.slice.call(document.querySelectorAll('#fotos-sede .photo-thumb'));
+            var dialog = document.getElementById('visor-fotos');
+            if (!dialog.showModal) return;                    // very old browsers: the grid still shows
+            var image = document.getElementById('visor-imagen');
+            var source = document.getElementById('visor-fuente');
+            var count = document.getElementById('visor-cuenta');
+            var caption = document.getElementById('visor-texto');
+            var current = 0;
+
+            function show(index) {
+                current = (index + thumbs.length) % thumbs.length;   // wraps around at both ends
+                var photo = thumbs[current].querySelector('img');
+                // the same light copies as the small photo; the browser picks the size it needs
+                source.srcset = photo.parentNode.querySelector('source').srcset;
+                image.src = photo.getAttribute('src');
+                image.alt = photo.alt;
+                image.width = photo.getAttribute('width');
+                image.height = photo.getAttribute('height');
+                count.textContent = (current + 1) + ' de ' + thumbs.length;
+                caption.textContent = photo.alt;
+            }
+
+            thumbs.forEach(function (thumb, index) {
+                thumb.addEventListener('click', function () { show(index); dialog.showModal(); });
+            });
+            dialog.addEventListener('click', function (event) {
+                var action = event.target.closest('[data-visor]');
+                if (event.target === dialog) dialog.close();           // a tap on the dark area around it
+                else if (!action) return;
+                else if (action.getAttribute('data-visor') === 'cerrar') dialog.close();
+                else show(current + (action.getAttribute('data-visor') === 'siguiente' ? 1 : -1));
+            });
+            dialog.addEventListener('keydown', function (event) {
+                if (event.key === 'ArrowRight') show(current + 1);
+                if (event.key === 'ArrowLeft') show(current - 1);
+            });
+        })();
+
+        // The navbar marks the section on screen. Bootstrap's scrollspy (data-bs-spy on <body>) adds
+        // the "active" class to the link; this adds aria-current so screen readers hear it too.
+        document.body.addEventListener('activate.bs.scrollspy', function (event) {
+            document.querySelectorAll('#menu [aria-current]').forEach(function (link) {
+                link.removeAttribute('aria-current');
+            });
+            if (event.relatedTarget) event.relatedTarget.setAttribute('aria-current', 'true');
+        });
+
+        // Sections fade in once as they come onto the screen. Only sections that start below the
+        // screen are hidden, and only by this script: with scripts off, or with "reduce motion" set
+        // on the device, everything is simply visible.
+        (function () {
+            if (!('IntersectionObserver' in window)) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                });
+            }, { rootMargin: '0px 0px -10% 0px' });
+            document.querySelectorAll('main > section:not(#bienvenido) > .container').forEach(function (block) {
+                if (block.getBoundingClientRect().top < window.innerHeight) return;   // already on screen
+                block.classList.add('reveal');
+                observer.observe(block);
+            });
+        })();
+
+        // Once the hero has scrolled away: show the donate bar (phones) and shrink the
+        // header to one row (wide screens). css/site2.css decides what each class does at each
+        // screen size; this only says where the visitor is on the page.
+        (function () {
+            if (!('IntersectionObserver' in window)) return;
+            var root = document.documentElement;
+            var header = document.querySelector('header');
+            var actions = document.querySelector('.fixed-actions');
+            var menu = document.getElementById('menu');
+            var onScreen = { 'bienvenido': true, 'donar-wompi': false };
+            var menuOpen = false;
+
+            function update() {
+                var pastHero = !onScreen['bienvenido'];
+                // Compact header. The header keeps its place in the page (it is sticky), so the
+                // height it loses is given back as a margin; otherwise the page would jump.
+                root.classList.remove('header-compact');
+                if (pastHero) {
+                    var fullHeight = header.offsetHeight;
+                    root.classList.add('header-compact');
+                    header.style.setProperty('--header-gap', (fullHeight - header.offsetHeight) + 'px');
+                }
+                actions.classList.toggle('bar-on', pastHero && !onScreen['donar-wompi'] && !menuOpen);
+            }
+
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) { onScreen[entry.target.id] = entry.isIntersecting; });
+                update();
+            });
+            observer.observe(document.getElementById('bienvenido'));
+            observer.observe(document.getElementById('donar-wompi'));
+            menu.addEventListener('show.bs.collapse', function () { menuOpen = true; update(); });
+            menu.addEventListener('hidden.bs.collapse', function () { menuOpen = false; update(); });
+            window.addEventListener('resize', update);
+        })();
+    </script>
+</body>
+
+</html>

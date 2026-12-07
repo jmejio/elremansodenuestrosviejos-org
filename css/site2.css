@@ -1,0 +1,699 @@
+/*
+  El Remanso de Nuestros Viejos: theme on top of Bootstrap 5.3.
+  This is the stylesheet of the redesign draft, index2.html (index.html uses site.css).
+  Loaded AFTER bootstrap.min.css. To change the colors, edit the variables below.
+*/
+
+:root {
+  /* Main green (headings, borders, cards) and a darker green for text links */
+  --bs-primary: #2e7d32;
+  --bs-primary-rgb: 46, 125, 50;
+  --bs-link-color: #1b5e20;
+  --bs-link-color-rgb: 27, 94, 32;
+  --bs-link-hover-color: #144a18;
+  --bs-link-hover-color-rgb: 20, 74, 24;
+
+  /* Warm cream used for alternating section backgrounds (.bg-primary-subtle), the footer and
+     hover states. Body text on it is 14.3:1, the main green 4.7:1, the dark green 7.3:1. */
+  --bs-primary-bg-subtle: #fbf6ec;
+  --bs-primary-border-subtle: #a5d6a7;
+  --bs-primary-text-emphasis: #1b5e20;
+
+  /* Larger text than Bootstrap's default (16px) for easier reading */
+  --bs-body-font-size: 1.125rem;
+  /* One sans-serif family for everything: the fonts each device already has (nothing to download) */
+  --bs-body-font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Design tokens of the redesign (direction "B: ámbar y crema", chosen 2026-12-07).
+     The amber accent is for the donate action only: .btn-donate and the navbar's .btn-wompi.
+     Text on it is always --accent-text (9.4:1 on --accent, 7.5:1 on --accent-hover); white text
+     on amber fails, so never use it. */
+  --accent: #f5b301;
+  --accent-hover: #dba000;
+  --accent-text: #231800;
+  --heading-weight: 800;
+  --radius-card: 1.25rem;
+  --radius-media: 2rem;
+  --shadow-soft: 0 1rem 2.5rem rgba(35, 24, 0, .12);
+  --shadow-media: 0 1.5rem 3rem rgba(35, 24, 0, .18);
+  --border-warm: #eadfca;            /* thin border of cards and lists, on white and on cream */
+  --focus-ring: #1b5e20;             /* keyboard focus outline: 7.9:1 on white, 7.3:1 on cream */
+  /* Space above and below each section: 3rem on phones, growing to 5.5rem on wide screens.
+     Everything else stays on Bootstrap's spacer utilities (g-4, mb-3...). */
+  --section-space: clamp(3rem, 2rem + 4vw, 5.5rem);
+  /* Bootstrap's focus glow (links in the menu, form fields) in the site green instead of blue */
+  --bs-focus-ring-color: rgba(46, 125, 50, .35);
+
+  /* Keep anchored sections clear of the sticky navbar */
+  scroll-padding-top: 6rem;
+}
+
+/* White navbar (the logo has dark text) with dark green links */
+.navbar {
+  --bs-navbar-color: var(--bs-link-color);
+  --bs-navbar-hover-color: var(--bs-link-color);
+  --bs-navbar-active-color: var(--bs-primary);
+  --bs-navbar-brand-color: var(--bs-link-color);
+  --bs-navbar-brand-hover-color: var(--bs-primary);
+}
+
+/* The link of the section on screen (Bootstrap scrollspy adds "active") keeps the green underline */
+.navbar .nav-link.active { box-shadow: inset 0 -3px 0 var(--bs-primary); }
+
+/* Menu links get a cream background on hover and keyboard focus */
+.navbar .nav-link { border-radius: .375rem; }
+.navbar .nav-item + .nav-item { border-left: 1px solid var(--bs-primary-border-subtle); }
+.navbar .nav-link:hover,
+.navbar .nav-link:focus-visible {
+  background-color: var(--bs-primary-bg-subtle);
+  box-shadow: inset 0 -3px 0 var(--bs-primary);
+}
+
+/* Desktop: the navbar has two rows. Logo, name and the Wompi button on top; the menu links on
+   their own centered row below (the .container has .flex-lg-wrap so this row can drop down). */
+@media (min-width: 992px) {
+  .navbar-expand-lg .navbar-collapse {
+    flex-basis: 100%;
+    margin-top: .5rem;
+    padding-top: .25rem;
+    border-top: 1px solid var(--bs-primary-border-subtle);
+  }
+  .navbar .nav-link { white-space: nowrap; padding-left: 1rem; padding-right: 1rem; }
+  /* The taller two-row navbar needs more room above anchored sections */
+  :root { scroll-padding-top: 9rem; }
+}
+
+/* Wide screens (xl and up), after the hero has scrolled away: the script adds "header-compact" to
+   <html> and the header becomes one row (logo, menu links, donate button), about half as tall.
+   The foundation's name stays in the page for screen readers; the logo already shows it.
+   Between lg and xl the links do not fit beside the button, so the header stays in two rows. */
+@media (min-width: 1200px) {
+  .header-compact header { margin-bottom: var(--header-gap, 0px); }
+  .header-compact .navbar { padding-top: .25rem; padding-bottom: .25rem; }
+  .header-compact .navbar > .container { flex-wrap: nowrap !important; }
+  .header-compact .navbar-quote { display: none !important; }
+  .header-compact .logo-nav { height: 3rem; }
+  .header-compact .navbar-brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .header-compact .navbar-collapse {
+    order: 2;
+    flex-basis: auto;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .header-compact .navbar .btn-wompi { order: 3; }
+  .header-compact .navbar .btn-wompi .wompi-logo { display: none; }   /* room for the six links */
+  .header-compact .navbar .nav-link { padding-left: .6rem; padding-right: .6rem; }
+  :root.header-compact { scroll-padding-top: 5rem; }
+}
+
+/* Quote in the middle of the navbar (desktop only): italic, dark green, kept narrow so it wraps
+   into two balanced lines instead of one long one */
+.navbar-quote {
+  flex: 1 1 0;      /* take only the space left between brand and button, and wrap inside it */
+  min-width: 12rem;
+  color: var(--bs-primary-text-emphasis);
+  font-size: 1rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+/* Logo sizes: height sets the size, width follows the image proportions */
+/* Photos are wrapped in <picture> (light WebP copies, original as fallback). Inside a .ratio box
+   the <picture> takes the box and the photo fills it. */
+.ratio > picture > img { display: block; width: 100%; height: 100%; }
+.logo-nav { height: 3.5rem; width: auto; }
+.logo-footer { height: 10rem; width: auto; }
+
+/* Phones and tablets: keep logo, name and menu button on one row (the name wraps if needed) */
+@media (max-width: 991.98px) {
+  .navbar-brand { flex: 1 1 0; min-width: 0; font-size: 1rem; line-height: 1.25; }
+  .logo-nav { height: 3rem; }
+  .navbar .nav-item + .nav-item { border-left: 0; border-top: 1px solid var(--bs-primary-border-subtle); }
+}
+
+/* Regular weight is easier to read than Bootstrap's thin .lead */
+.lead { font-weight: 400; }
+
+/* Sections of the page share one vertical rhythm */
+.section-pad { padding-top: var(--section-space); padding-bottom: var(--section-space); }
+
+/* Keyboard focus: one clear outline on every link and button. Bootstrap removes the outline of
+   .btn, .nav-link and the menu button and leaves only a faint glow, so they are named here. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+.btn:focus-visible,
+.navbar .nav-link:focus-visible,
+.navbar-toggler:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+/* The same outline in white where the button sits on something dark: the close button over a
+   photo (white on the photo's #1a1a1a frame is 17:1) */
+.photo-close:focus-visible { outline-color: #fff; }
+
+/* All buttons are pills */
+.btn, .btn-lg, .btn-sm { --bs-btn-border-radius: 50rem; }
+
+/* Cards: rounded, with a thin warm border and a soft shadow. The stat cards are flat. */
+.card {
+  --bs-card-border-color: var(--border-warm);
+  --bs-card-border-radius: var(--radius-card);
+  --bs-card-inner-border-radius: calc(var(--radius-card) - 1px);
+  box-shadow: var(--shadow-soft);
+}
+#cifras .card { box-shadow: none; }      /* cream cards on white: flat, no shadow */
+h3.card-title { font-weight: 700; letter-spacing: 0; }
+/* Lists in a box (the three items in Nuestra Sede) and photos get the same corners and border */
+.list-group {
+  --bs-list-group-border-color: var(--border-warm);
+  --bs-list-group-border-radius: var(--radius-card);
+}
+.media-rounded { border-radius: var(--radius-card); }
+.map-frame { --bs-border-color: var(--border-warm); }
+
+/* Links that open a new tab say so to screen readers. The words are added here, hidden from
+   sight, to every link with target="_blank", so the HTML needs nothing extra. */
+a[target="_blank"]::after {
+  content: " (se abre en una pestaña nueva)";
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Sections that fade in as they come onto the screen (the script adds "reveal", then "is-visible") */
+.reveal {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition: opacity .4s ease, transform .4s ease;
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+@media print, (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Icon on the left of the Misión, Visión and Filosofía cards: green lines in a cream circle */
+.card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  color: var(--bs-primary);
+  background-color: var(--bs-primary-bg-subtle);
+  border-radius: 50%;
+}
+
+/* Heart icon of the donate buttons */
+.icon-heart { color: #c62828; }
+
+/* Headings: heavy and slightly tight, so they stand apart from the body text */
+h1, h2, h3, h2.h3, h2.h4 { font-weight: var(--heading-weight); letter-spacing: -.015em; }
+
+section > .container > h2 {
+  padding-bottom: .5rem;
+}
+section > .container > h2::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: .35rem;
+  margin-top: .55rem;
+  background-color: var(--accent);
+  border-radius: 1rem;
+}
+/* Centered headings get a centered underline */
+section > .container > h2.text-center::after { margin-left: auto; margin-right: auto; }
+
+/* Hero: at every width the photo is the background of the section, under a black shade, with
+   white text on top and a soft text shadow. The shade was judged by eye in screenshots (a tool
+   cannot measure text over a photo); if a line is hard to read, raise the numbers below. */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background-color: #222;            /* shows only while the photo loads */
+}
+.hero-content { position: relative; z-index: 1; padding-top: var(--section-space); padding-bottom: var(--section-space); }
+.hero-text { text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.hero-text .btn { text-shadow: none; }
+.hero-eyebrow { font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.hero-title {
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  line-height: 1.05;
+  text-wrap: balance;
+  margin-bottom: 1.25rem;
+}
+/* White button with green text (5.1:1), the hero's own action */
+.hero-section .btn-light { --bs-btn-color: var(--bs-primary); --bs-btn-hover-color: #1b5e20; --bs-btn-active-color: #1b5e20; font-weight: 600; }
+/* Keyboard focus in white here: the usual dark green outline would not show on a dark background */
+.hero-section a:focus-visible { outline-color: #fff; }
+.hero-bg { position: absolute; inset: 0; }
+.hero-bg::after { content: ""; position: absolute; inset: 0; }
+.hero-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Phones: the text is as wide as the screen, so the whole photo is shaded evenly. The cut shows
+   the house, the garden chairs and the flowers; the people, further right in the photo, are
+   left out here so that no text lies over their faces. */
+@media (max-width: 767.98px) {
+  .hero-photo { object-position: 42% 50%; }
+  .hero-bg::after { background: linear-gradient(180deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .5) 100%); }
+}
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .hero-photo { object-position: 0 50%; }      /* wider cut: start at the photo's left edge */
+}
+/* From md: text on the left, people on the right. The shade is strongest (65%) under the text
+   and gone before the people. */
+@media (min-width: 768px) {
+  .hero-text { max-width: 24rem; }
+  .hero-photo { object-position: 78% 55%; }
+  .hero-bg::after { background: linear-gradient(90deg, rgba(0, 0, 0, .65) 0%, rgba(0, 0, 0, .58) 30%, rgba(0, 0, 0, 0) 48%); }
+}
+/* From lg. Height: the hero takes the screen that is left under the header (about 9rem) minus
+   a strip, so the button is in view without scrolling and the next section shows. The
+   headline size follows the screen's height as well as its width (7.5vh), so it also fits on
+   a laptop. The people sit in the right third of the photo, so it needs no extra width or zoom. */
+@media (min-width: 992px) {
+  .hero-section { display: flex; align-items: center; min-height: min(100vh - 11rem, 40rem); }
+  .hero-content { padding-top: clamp(2rem, 6vh, 4rem); padding-bottom: clamp(2rem, 6vh, 4rem); }
+  .hero-text { max-width: 27rem; }
+  .hero-title { font-size: clamp(2rem, min(1rem + 2.2vw, 7.5vh), 3.25rem); margin-bottom: 1rem; }
+}
+@media (min-width: 1200px) {
+  .hero-text { max-width: 30rem; }
+}
+
+/* "Cómo Ayudar" option cards: when the three sit side by side, give their green headers the
+   same height so the cards line up for comparison */
+.option-header { gap: 1rem; border-bottom: 4px solid var(--accent); }
+/* Round portrait on the left of each header's title, with a white ring */
+.option-photo {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: var(--shadow-soft);
+}
+@media (min-width: 992px) {
+  .option-header { min-height: 9.5rem; }     /* the longest title takes three lines */
+}
+
+/* Stat cards (#cifras): the big line of each card has the same height whether it is a number
+   or two words, so the four cards line up. Two per row on phones, with smaller text there. */
+.stat-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.75rem;
+  line-height: 1.05;
+}
+.stat-words { font-size: 1.5rem; }
+@media (max-width: 575.98px) {
+  #cifras .card-body { padding: 1rem .6rem; }
+  .stat-words { font-size: 1.3rem; }
+  /* hyphens: long words break at a syllable (the page is lang="es"), not in the middle */
+  .stat-text { font-size: 1rem; line-height: 1.4; hyphens: auto; }
+}
+
+/* Plan Padrino levels: four rows in one bordered box, all visible. Each row is the <label> of a
+   radio button; the real radio is hidden (still reachable by keyboard) and .level-check draws a
+   round check mark in its place. The picked row turns cream with a green edge. */
+.level-list {
+  overflow: hidden;
+  border: 2px solid var(--bs-primary-border-subtle);
+  border-radius: .75rem;
+}
+.level-row {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .6rem .9rem;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background-color .15s ease, box-shadow .15s ease;
+}
+.level-row + .level-row { border-top: 1px solid var(--bs-primary-border-subtle); }
+.level-row:hover { background-color: var(--bs-primary-bg-subtle); }
+.level-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.level-check {
+  position: relative;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  background-color: #fff;
+  border: 2px solid var(--bs-primary);
+  border-radius: 50%;
+  transition: background-color .15s ease;
+}
+/* The check mark: two sides of a small rotated box, white, shown only when picked */
+.level-check::after {
+  content: "";
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: .45rem;
+  height: .8rem;
+  border-right: .18rem solid #fff;
+  border-bottom: .18rem solid #fff;
+  transform: translate(-50%, -50%) rotate(45deg);
+  opacity: 0;
+}
+.level-input:checked + .level-check { background-color: var(--bs-primary); }
+.level-input:checked + .level-check::after { opacity: 1; }
+.level-row:has(.level-input:checked) {
+  background-color: var(--bs-primary-bg-subtle);
+  box-shadow: inset .3rem 0 0 var(--bs-primary);
+}
+/* Keyboard focus: a ring around the check mark and around the row */
+.level-input:focus-visible + .level-check { box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .35); }
+.level-row:has(.level-input:focus-visible) { outline: 3px solid var(--bs-primary); outline-offset: -3px; }
+/* 16 px: one step below the 18 px body text, to keep the three cards close in height */
+.level-detail { font-size: 1rem; }
+@media (prefers-reduced-motion: reduce) {
+  .level-row,
+  .level-check { transition: none; }
+}
+
+/* "Leer nuestra historia": a native <details>. The summary looks like an outline button with an
+   arrow that turns when it is open. */
+.history-details > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 2.75rem;
+  padding: .5rem 1.25rem;
+  color: var(--bs-link-color);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  border: 2px solid var(--bs-primary);
+  border-radius: 50rem;
+}
+.history-details > summary::-webkit-details-marker { display: none; }
+.history-details > summary::after {
+  content: "";
+  width: .6rem;
+  height: .6rem;
+  margin-top: -.3rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.history-details[open] > summary::after { margin-top: .3rem; transform: rotate(-135deg); }
+.history-details > summary:hover,
+.history-details > summary:focus-visible { background-color: var(--bs-primary-bg-subtle); }
+
+/* The poster's message (#aldea-da-vida, at the end of Quiénes somos): a white panel with the
+   founder's portrait and a quote with an amber line on its left */
+.founder-panel { border: 1px solid var(--border-warm); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
+.founder-quote {
+  padding-left: 1.5rem;
+  border-left: .35rem solid var(--accent);
+  text-wrap: balance;
+}
+
+/* Map shape (used with Bootstrap's .ratio): a low, wide frame so the map stays secondary */
+.map-frame { --bs-aspect-ratio: 50%; }
+
+/* Nuestra Sede: text, one photo and the map. Stacked below lg; from lg two halves, with the
+   photo as tall as the text and the map together. */
+.sede-grid { display: grid; gap: 1.5rem; }
+.sede-map { max-width: 32rem; }
+@media (min-width: 992px) {
+  .sede-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "text photo" "map photo";
+    gap: 2rem 3rem;
+  }
+  .sede-text { grid-area: text; }
+  .sede-map { grid-area: map; align-self: end; }
+  .sede-photos { grid-area: photo; }
+  /* the photo takes the height of its half, not its own 4:3 shape */
+  .sede-photos,
+  .sede-photos > li:first-child,
+  .sede-photos .photo-thumb,
+  .sede-photos .ratio { height: 100%; }
+  .sede-photos .ratio { min-height: 24rem; }
+  .sede-photos .ratio::before { display: none; }
+}
+/* Tablets: the photo is as wide as the page, so it gets a lower shape than 4:3 */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .sede-photos .ratio { --bs-aspect-ratio: 56.25%; }
+}
+/* The two map buttons stay small but are 44 px tall with 16 px text, easy to tap and read */
+.sede-map .btn { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1rem; }
+/* Only the cover photo shows; the others wait in the list for the larger view */
+.sede-photos > li + li { display: none; }
+.sede-photos .photo-thumb { position: relative; border-radius: var(--radius-media); box-shadow: var(--shadow-media); }
+/* "Ver más fotos" label on the cover: green on white is 5.1:1 */
+.photo-more {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  padding: .5rem 1.25rem;
+  font-weight: 600;
+  color: var(--bs-primary);
+  background-color: #fff;
+  border-radius: 50rem;
+  box-shadow: var(--shadow-soft);
+}
+.photo-more-top { top: 1rem; bottom: auto; }
+
+/* The three things the home offers: plain rows with a green check mark, no box */
+.feature-list > li { position: relative; padding: .75rem 0 .75rem 2.75rem; }
+.feature-list > li + li { border-top: 1px solid var(--border-warm); }
+.feature-list > li::before {          /* green circle */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .85rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  background-color: var(--bs-primary);
+  border-radius: 50%;
+}
+.feature-list > li::after {           /* white check mark drawn with two borders */
+  content: "";
+  position: absolute;
+  left: .65rem;
+  top: 1.2rem;
+  width: .45rem;
+  height: .85rem;
+  border: solid #fff;
+  border-width: 0 .18rem .18rem 0;
+  transform: rotate(45deg);
+}
+
+/* Photo gallery (#fotos-sede): each photo is a button that opens it larger */
+.photo-thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  cursor: zoom-in;
+}
+.photo-thumb img { transition: transform .25s ease; }
+.photo-thumb:hover img,
+.photo-thumb:focus-visible img { transform: scale(1.05); }
+.photo-thumb:focus-visible { outline: 3px solid var(--bs-primary); outline-offset: 3px; }
+
+/* The larger view: a native <dialog>. The photo is never cropped here (object-fit: contain). */
+.photo-dialog {
+  width: min(96vw, 68rem);
+  max-height: 96vh;
+  padding: 0;
+  overflow: hidden;
+  background-color: #fff;
+  border: 0;
+  border-radius: var(--radius-card);
+}
+.photo-dialog::backdrop { background-color: rgba(20, 20, 20, .82); }
+.photo-dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  background-color: #1a1a1a;
+}
+.photo-bar {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .75rem 1rem;
+}
+.photo-caption { font-size: 1rem; line-height: 1.35; }
+/* Round buttons, 48 px: previous, next and close */
+.photo-step,
+.photo-close {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.photo-step { --bs-btn-border-width: 2px; }
+.photo-close { position: absolute; top: .75rem; right: .75rem; z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .photo-thumb img { transition: none; }
+  .photo-thumb:hover img,
+  .photo-thumb:focus-visible img { transform: none; }
+}
+
+/* Filled buttons in the site green (Bootstrap hard-codes blue for .btn-primary).
+   White on #2e7d32 is 5.1:1, white on #1b5e20 is 7.9:1 (WCAG AA). */
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--bs-link-color);
+  --bs-btn-hover-border-color: var(--bs-link-color);
+  --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--bs-link-hover-color);
+  --bs-btn-active-border-color: var(--bs-link-hover-color);
+}
+
+/* Donate button: amber with dark text, for the donate action only (see the tokens at the top) */
+.btn-donate,
+.btn-wompi {
+  --bs-btn-color: var(--accent-text);
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: var(--accent-text);
+  --bs-btn-hover-bg: var(--accent-hover);
+  --bs-btn-hover-border-color: var(--accent-hover);
+  --bs-btn-focus-shadow-rgb: 35, 24, 0;
+  --bs-btn-active-color: var(--accent-text);
+  --bs-btn-active-bg: var(--accent-hover);
+  --bs-btn-active-border-color: var(--accent-hover);
+  --bs-btn-font-weight: 700;
+}
+
+/* Donation call to action (#donar-wompi): a cream card with an amber top edge, on the white
+   band beside the legal data. The button lifts a little on hover/focus. */
+.donate-card {
+  max-width: 44rem;
+  border-top: 5px solid var(--accent) !important;
+}
+.donate-btn {
+  box-shadow: 0 .5rem 1rem rgba(35, 24, 0, .2);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.donate-btn:hover,
+.donate-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 .75rem 1.5rem rgba(35, 24, 0, .25);
+}
+.wompi-logo-inline { height: 1rem; width: auto; vertical-align: -.12em; }
+@media (prefers-reduced-motion: reduce) {
+  .donate-btn { transition: none; }
+  .donate-btn:hover,
+  .donate-btn:focus-visible { transform: none; }
+}
+
+/* Navbar payment button ("Donar Ahora" + Wompi logo): its colors come from the donate button
+   rule above. wompi-logo.png is the wordmark cropped from wompi.png, with a transparent
+   background; a thin line separates it from the label. */
+.wompi-logo {
+  height: 1.1rem;
+  width: auto;
+  box-sizing: content-box;
+  padding-left: .6rem;
+  border-left: 1px solid rgba(35, 24, 0, .35);
+}
+.btn-wompi { white-space: nowrap; }
+
+/* Outline buttons in the site green (Bootstrap hard-codes blue for .btn-outline-primary) */
+.btn-outline-primary {
+  --bs-btn-color: var(--bs-link-color);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--bs-primary);
+  --bs-btn-hover-border-color: var(--bs-primary);
+  --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--bs-link-color);
+  --bs-btn-active-border-color: var(--bs-link-color);
+}
+
+/* Floating WhatsApp button (bottom right). #128c7e is WhatsApp's darker green: the white icon
+   on it is about 4.1:1, while the brighter #25d366 would be under 2:1. It stays on top of the
+   page content while scrolling. Display is set here, not with a d-flex class, so the "hidden"
+   attribute can switch it off. */
+.whatsapp-float {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 1031;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  background-color: #128c7e;
+  transition: transform .15s ease, background-color .15s ease;
+}
+.whatsapp-float[hidden] { display: none; }
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  background-color: #0e6f64;
+  transform: scale(1.08);
+}
+
+/* Donate bar: fixed to the bottom of the screen on phones only (below md; from md the header
+   already shows a donate button). It is off-screen until the
+   script adds "bar-on" to the <aside> around it (see the comment in the HTML). */
+.donate-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1030;
+  padding: .5rem 1rem calc(.5rem + env(safe-area-inset-bottom, 0px));
+  background-color: #fff;
+  border-top: 1px solid var(--bs-border-color);
+  box-shadow: 0 -.5rem 1.5rem rgba(35, 24, 0, .12);
+  visibility: hidden;          /* also takes its link out of keyboard reach while it is off */
+  transform: translateY(100%);
+  transition: transform .2s ease, visibility .2s;
+}
+.donate-bar .btn { max-width: 30rem; min-height: 3rem; margin: 0 auto; }
+.bar-on .donate-bar { visibility: visible; transform: none; }
+@media (max-width: 767.98px) {
+  /* While the bar shows, the WhatsApp button moves into the bar's right end and the donate
+     button leaves room for it */
+  .bar-on .donate-bar:has(+ .whatsapp-float:not([hidden])) { padding-right: 5rem; }
+  .bar-on .whatsapp-float {
+    bottom: calc(.5rem + env(safe-area-inset-bottom, 0px));
+    width: 3rem;
+    height: 3rem;
+  }
+  /* Room at the very end of the page, so the bar never covers the last line of the footer */
+  .footer-legal { padding-bottom: 5rem !important; }
+}
+@media (min-width: 768px) {
+  .donate-bar { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float,
+  .donate-bar { transition: none; }
+  .whatsapp-float:hover,
+  .whatsapp-float:focus-visible { transform: none; }
+}
