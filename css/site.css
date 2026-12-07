@@ -43,6 +43,31 @@
   box-shadow: inset 0 -3px 0 var(--bs-primary);
 }
 
+/* Desktop: the navbar has two rows. Logo, name and the Wompi button on top; the menu links on
+   their own centered row below (the .container has .flex-lg-wrap so this row can drop down). */
+@media (min-width: 992px) {
+  .navbar-expand-lg .navbar-collapse {
+    flex-basis: 100%;
+    margin-top: .5rem;
+    padding-top: .25rem;
+    border-top: 1px solid var(--bs-primary-border-subtle);
+  }
+  .navbar .nav-link { white-space: nowrap; padding-left: 1rem; padding-right: 1rem; }
+  /* The taller two-row navbar needs more room above anchored sections */
+  :root { scroll-padding-top: 9rem; }
+}
+
+/* Quote in the middle of the navbar (desktop only): italic, dark green, kept narrow so it wraps
+   into two balanced lines instead of one long one */
+.navbar-quote {
+  flex: 1 1 0;      /* take only the space left between brand and button, and wrap inside it */
+  min-width: 12rem;
+  color: var(--bs-primary-text-emphasis);
+  font-size: 1rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
 /* Logo sizes: height sets the size, width follows the image proportions */
 .logo-nav { height: 3.5rem; width: auto; }
 .logo-footer { height: 10rem; width: auto; }
@@ -69,6 +94,8 @@ section > .container > h2::after {
   background-color: var(--bs-primary-border-subtle);
   border-radius: 100%;
 }
+/* Centered headings get a centered underline */
+section > .container > h2.text-center::after { margin-left: auto; margin-right: auto; }
 .section-subtitle {
   display: inline-block;
   max-width: 100%;
@@ -144,6 +171,15 @@ footer .bg-primary-subtle::before {
   border-radius: 100%;
 }
 
+/* "Cómo Ayudar" option cards: when the three sit side by side, give their green headers the
+   same height so the cards line up like a plan comparison */
+@media (min-width: 992px) {
+  .option-header { min-height: 9.5rem; }
+}
+
+/* Map shape (used with Bootstrap's .ratio): a low, wide frame so the map stays secondary */
+.map-frame { --bs-aspect-ratio: 50%; }
+
 /* Carousel: larger tap targets for the dots and clearer arrows over photos */
 .carousel-indicators [data-bs-target] {
   width: 36px;
@@ -160,6 +196,69 @@ footer .bg-primary-subtle::before {
   .carousel-item { transition: none; }
 }
 
+/* Filled buttons in the site green (Bootstrap hard-codes blue for .btn-primary).
+   White on #2e7d32 is 5.1:1, white on #1b5e20 is 7.9:1 (WCAG AA). */
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--bs-link-color);
+  --bs-btn-hover-border-color: var(--bs-link-color);
+  --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--bs-link-hover-color);
+  --bs-btn-active-border-color: var(--bs-link-hover-color);
+}
+
+/* Donation call to action (#donar-wompi): a white card with a green top edge, centered on the
+   light green band. The button lifts a little on hover/focus. */
+.donate-card {
+  max-width: 44rem;
+  border-top: 5px solid var(--bs-primary) !important;
+}
+.donate-btn {
+  box-shadow: 0 .5rem 1rem rgba(27, 94, 32, .25);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.donate-btn:hover,
+.donate-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 .75rem 1.5rem rgba(27, 94, 32, .3);
+}
+.wompi-logo-inline { height: 1rem; width: auto; vertical-align: -.12em; }
+@media (prefers-reduced-motion: reduce) {
+  .donate-btn { transition: none; }
+  .donate-btn:hover,
+  .donate-btn:focus-visible { transform: none; }
+}
+
+/* Navbar payment button ("Donar Ahora" + Wompi logo): white with a green border so the red heart
+   and the dark logo stay readable. wompi-logo.png is the wordmark cropped from wompi.png, with a
+   transparent background; a thin line separates it from the label. */
+.wompi-logo {
+  height: 1.1rem;
+  width: auto;
+  box-sizing: content-box;
+  padding-left: .6rem;
+  border-left: 1px solid var(--bs-primary-border-subtle);
+}
+.btn-wompi {
+  --bs-btn-color: var(--bs-link-color);
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-color: var(--bs-link-color);
+  --bs-btn-hover-bg: var(--bs-primary-bg-subtle);
+  --bs-btn-hover-border-color: var(--bs-link-color);
+  --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+  --bs-btn-active-color: var(--bs-link-color);
+  --bs-btn-active-bg: var(--bs-primary-border-subtle);
+  --bs-btn-active-border-color: var(--bs-link-color);
+  --bs-btn-border-width: 2px;
+  --bs-btn-font-weight: 600;
+  white-space: nowrap;
+}
+
 /* Outline buttons in the site green (Bootstrap hard-codes blue for .btn-outline-primary) */
 .btn-outline-primary {
   --bs-btn-color: var(--bs-link-color);
@@ -172,3 +271,30 @@ footer .bg-primary-subtle::before {
   --bs-btn-active-bg: var(--bs-link-color);
   --bs-btn-active-border-color: var(--bs-link-color);
 }
+
+/* Floating WhatsApp button (bottom right). #128c7e is WhatsApp's darker green: the white icon
+   on it is about 4.1:1, while the brighter #25d366 would be under 2:1. It stays on top of the
+   page content while scrolling. */
+.whatsapp-float {
+  width: 3.5rem;
+  height: 3.5rem;
+  z-index: 1030;
+  background-color: #128c7e;
+  transition: transform .15s ease, background-color .15s ease;
+}
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  background-color: #0e6f64;
+  transform: scale(1.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float { transition: none; }
+  .whatsapp-float:hover,
+  .whatsapp-float:focus-visible { transform: none; }
+}
+
+/* "Aldea Da Vida" poster cells (were inline styles). The colors come from the original poster.
+   They are set through Bootstrap's table variables, because .table cells ignore a plain
+   background-color from a single class. */
+.poster-orange { --bs-table-bg: #e6870b; --bs-table-color: #fff; }
+.poster-yellow { --bs-table-bg: #fdc313; }

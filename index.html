@@ -5,7 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#2e7d32">
-    <meta name="description" content="La Fundación Remanso de Nuestros Viejos brinda cuidado, protección y acompañamiento a adultos mayores en Marinilla, Antioquia.">
+    <meta name="description"
+        content="La Fundación Remanso de Nuestros Viejos brinda cuidado, protección y acompañamiento a adultos mayores en Marinilla, Antioquia.">
     <link rel="icon" type="image/png" href="assets/images/logo-sm.png">
     <title>Fundación El Remanso de Nuestros Viejos</title>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -16,25 +17,49 @@
 <body>
 
     <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+    <!-- Callout quote, phones and tablets: a strip above the sticky header, so it scrolls away and
+         the header stays short. From lg the copy in the middle of the navbar is shown instead. -->
+    <p class="d-lg-none bg-primary text-white text-center fst-italic small mb-0 py-2 px-3">«Dignidad, amor y compañía
+        para nuestros adultos mayores en Marinilla, Antioquia.»</p>
     <header class="sticky-top">
         <nav class="navbar navbar-expand-lg bg-white border-bottom border-primary border-3" aria-label="Principal">
-            <div class="container">
+            <div class="container flex-lg-wrap">
                 <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold text-wrap" href="#bienvenido">
                     <img src="assets/images/logo-sm.png" width="360" height="308" alt="" class="logo-nav">
-                    <span>Fundación Remanso de Nuestros Viejos</span>
+                    <span>Fundación Remanso<br>de Nuestros Viejos</span>
                 </a>
-                <button class="navbar-toggler py-2" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                <!-- Callout quote, desktop: centered between the brand and the Wompi button -->
+                <p class="navbar-quote d-none d-lg-block text-center fst-italic mb-0 mx-3">«Dignidad, amor y compañía
+                    para nuestros adultos mayores en Marinilla, Antioquia.»</p>
+                <!-- Wompi payment button, top row (tablets and desktop). Phones get the copy inside #menu.
+                     Both use the same payment link as the #donar-wompi section (see the comment there). -->
+                <a class="btn btn-wompi d-none d-md-inline-flex align-items-center gap-2 ms-auto me-2 me-lg-0"
+                    href="https://checkout.wompi.co/l/REEMPLAZAR-ID" target="_blank" rel="noopener noreferrer">
+                    <span aria-hidden="true">❤️</span>
+                    <span>Donar Ahora</span>
+                    <img src="assets/images/wompi-logo.png" width="445" height="110" alt="con Wompi" class="wompi-logo">
+                </a>
+                <button class="navbar-toggler py-2" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                    aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="menu">
-                    <ul class="navbar-nav ms-auto gap-lg-1">
-                        <li class="nav-item"><a class="nav-link" href="#quienes-somos">Quienes Somos</a></li>
+                    <ul class="navbar-nav mx-lg-auto gap-lg-1">
+                        <li class="nav-item"><a class="nav-link" href="#bienvenido">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#quienes-somos">Quiénes Somos</a></li>
                         <li class="nav-item"><a class="nav-link" href="#nuestra-sede">Nuestra Sede</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#historia">Historia</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#done-aqui">Done Aquí</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#marco-legal">Marco Legal</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#contactenos">Contáctenos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#aldea-da-vida">Espirales de vida</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#done-aqui">Cómo Ayudar (Plan Padrino)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contactenos">Contacto</a></li>
                     </ul>
+                    <!-- Wompi payment button, phone copy (shown in the opened menu) -->
+                    <a class="btn btn-wompi d-inline-flex d-md-none align-items-center gap-2 my-2"
+                        href="https://checkout.wompi.co/l/REEMPLAZAR-ID" target="_blank" rel="noopener noreferrer">
+                        <span aria-hidden="true">❤️</span>
+                        <span>Donar Ahora</span>
+                        <img src="assets/images/wompi-logo.png" width="445" height="110" alt="con Wompi"
+                            class="wompi-logo">
+                    </a>
                 </div>
             </div>
         </nav>
@@ -46,14 +71,24 @@
                 <div class="row align-items-center g-4 g-lg-5">
                     <div class="col-lg-5">
                         <div class="hero-copy border-start border-primary border-4 ps-4">
-                            <h1 class="hero-title display-4 fw-bold text-primary">Bienvenido!</h1>
-                            <p class="lead">La Fundación Remanso de Nuestros Viejos esta al servicio Social y humano, dedicada a prestar servicios Gerontológicos, a ancianos vulnerables y en soledad, garantizándoles sus derechos en un ambiente de calor humano dignidad y respeto a adultos mayores de 60 años de ambos sexos, que carecen de un entorno adecuado para vivir con calidad de vida.</p>
+                            <p class="h5 text-primary-emphasis mb-2">Bienvenido!</p>
+                            <h1 class="hero-title display-5 fw-bold text-primary">Un verdadero hogar donde florecen los
+                                años dorados</h1>
+                            <p class="lead">Desde 1988 acogemos, cuidamos y llenamos de vida a más de 70 adultos mayores
+                                vulnerables en un entorno campestre rodeado de naturaleza, respeto y calor humano.</p>
+                            <div class="d-flex flex-column flex-sm-row flex-wrap gap-3 my-4">
+                                <a class="btn btn-primary btn-lg text-nowrap" href="#done-aqui">Ser Padrino / Donar</a>
+                                <a class="btn btn-outline-primary btn-lg text-nowrap" href="#nuestra-sede">Conocer
+                                    Nuestra Sede</a>
+                            </div>
                         </div>
                     </div>
                     <div class="col-lg-7">
-                        <div class="hero-media" aria-label="Foto del hogar">
+                        <div class="hero-media">
                             <div class="ratio ratio-4x3">
-                                <img src="assets/images/image11.jpg" width="1024" height="768" alt="Casa de dos pisos con techo de teja, detrás de plantas de hojas rojizas y un prado verde" class="d-block object-fit-cover rounded-4" fetchpriority="high">
+                                <img src="assets/images/image11.jpg" width="1024" height="768"
+                                    alt="Casa de dos pisos con techo de teja, detrás de plantas de hojas rojizas y un prado verde"
+                                    class="d-block object-fit-cover rounded-4" fetchpriority="high">
                             </div>
                         </div>
                     </div>
@@ -61,155 +96,257 @@
             </div>
         </section>
 
-        <section id="ubicacion" class="py-5 bg-white" aria-label="Ubicación">
+        <!-- Dark green band on purpose: it sits between a light green and a white section -->
+        <section id="cifras" class="py-5 bg-primary">
             <div class="container">
+                <h2 class="text-white text-center mb-4">CIFRAS QUE HABLAN</h2>
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm text-center">
+                            <div class="card-body">
+                                <p class="display-5 fw-bold text-primary mb-2">+35</p>
+                                <p class="mb-0">Años sembrando amor y cuidado integral (Desde 1988).</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm text-center">
+                            <div class="card-body">
+                                <p class="display-5 fw-bold text-primary mb-2">70</p>
+                                <p class="mb-0">Adultos Mayores atendidos permanentemente con calidad y dignidad.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm text-center">
+                            <div class="card-body">
+                                <p class="display-5 fw-bold text-primary mb-2">100%</p>
+                                <p class="mb-0">Enfoque Social: Atención a población vulnerable y sin red de apoyo.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm text-center">
+                            <div class="card-body">
+                                <p class="h2 fw-bold text-primary mb-2">Entorno Campestre</p>
+                                <p class="mb-0">Espacios verdes diseñados para el bienestar físico y espiritual.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quienes-somos" class="py-5 bg-white">
+            <div class="container">
+                <h2 class="text-primary mb-3">QUIÉNES SOMOS: NUESTRA HISTORIA Y VOCACIÓN</h2>
+
                 <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-md-7">
+                        <p class="lead text-primary-emphasis mb-4">Nacidos de la solidaridad y el amor por los más
+                            vulnerables</p>
+                        <p>En 1988, Monseñor Francisco Hernández Giraldo, conmovido por el abandono de los más
+                            desprotegidos, donó su propia finca para dar refugio a cuatro abuelitos. Ese gesto de
+                            compasión sembró la semilla de lo que hoy es la Fundación Remanso de Nuestros Viejos.</p>
+                        <p class="mb-0">Hoy operamos bajo el marco de las leyes gerontológicas colombianas (Leyes 1251
+                            de 2008, 1276 de 2009, 1315 de 2009 y Res. 8333 de 2004), respaldados por un equipo humano
+                            interdisciplinario de gerontólogos, cuidadores y voluntarios comprometidos con devolverle la
+                            sonrisa a quienes ya lo dieron todo por la sociedad.</p>
+                    </div>
                     <div class="col-md-5">
                         <div class="ratio ratio-4x3">
-                            <img src="assets/images/image18.jpg" width="1600" height="1200" alt="Vista aérea del conjunto de edificios de techo de teja, patios y jardines rodeados de colinas verdes" class="rounded object-fit-cover shadow-sm" loading="lazy" decoding="async">
+                            <img src="assets/images/image18.jpg" width="1600" height="1200"
+                                alt="Vista aérea del conjunto de edificios de techo de teja, patios y jardines rodeados de colinas verdes"
+                                class="rounded object-fit-cover shadow-sm" loading="lazy" decoding="async">
                         </div>
                     </div>
-                    <div class="col-md-7">
-                        <h3 class="section-subtitle text-primary">Nuestra Ubicación</h3>
-                        <p class="mb-0">El Remanso funciona en el paraje alto bonito ALDEA DA VIDA, allí está un hogar campestre, <a href="https://maps.app.goo.gl/XptEvz6xncc6BhEy6" target="_blank" rel="noopener">Vereda La Milagrosa del Municipio de Marinilla a ¼ de hora de distancia de la cabecera Municipal. Kilómetro 10 de la carretera que de Marinilla conduce al Peñol.</a> cuenta con amplios corredores patios y zonas verdes, con sus jardines, donde la naturaleza en su esplendor belleza y armonía paisajística, invita a sus moradores a convivir y revivir en la compañía y alegría de sus compañeros, saneándose desde lo anímico, físico y espiritual, recreando nuevas ilusiones para suplir lo que ayer fue y hoy ya no es, con el renacer de nuevas ilusiones que le acompañarán hasta el final de sus días terrenales.</p>
-                        <a class="btn btn-outline-primary btn-lg mt-4" href="https://maps.app.goo.gl/UfwT2R4uTAmdFZrm8" target="_blank" rel="noopener">Cómo llegar</a>
+                </div>
+                <div class="row row-cols-1 row-cols-md-3 g-4 mt-2">
+                    <div class="col">
+                        <div class="card h-100 border-primary shadow-sm">
+                            <div class="card-body">
+                                <h3 class="card-title h4 text-primary">Nuestra Misión</h3>
+                                <p class="card-text">Ser un refugio contra la soledad y el abandono, garantizando a los
+                                    adultos mayores un hogar cálido donde el afecto, la salud y la ocupación diaria les
+                                    brinden dignidad, paz y motivación para vivir plenamente.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 border-primary shadow-sm">
+                            <div class="card-body">
+                                <h3 class="card-title h4 text-primary">Nuestra Visión</h3>
+                                <p class="card-text">Consolidarnos como un modelo líder de atención gerontológica
+                                    integral y encuentro intergeneracional, donde nuestros mayores sean maestros de
+                                    sabiduría y constructores de valores para niños y jóvenes.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 border-primary shadow-sm">
+                            <div class="card-body">
+                                <h3 class="card-title h4 text-primary">Nuestra Filosofía</h3>
+                                <p class="card-text">La pedagogía del amor: cuidar no es solo asistir necesidades
+                                    básicas de salud y alimentación; es escuchar, abrazar, recrear y sanar el alma.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="quienes-somos" class="py-5 bg-primary-subtle">
+        <section id="nuestra-sede" class="py-5 bg-primary-subtle">
             <div class="container">
-                <h2 class="text-primary mb-4">Quienes Somos</h2>
+                <h2 class="text-primary mb-3">NUESTRA SEDE: «ALDEA DA VIDA»</h2>
+
                 <div class="row align-items-center g-4 g-lg-5">
-                    <div class="col-md-6">
-                        <h3 class="section-subtitle text-primary">MISIÓN</h3>
-                        <p class="mb-0">Constituirse en una Alternativa contra la marginalidad y abandono de los adultos mayores, que requieren cuidado y protección en un verdadero hogar, donde nuevas formas de ocupación le proporcionen aliciente y solvencia moral suficiente para vivir con dignidad.</p>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="ratio ratio-4x3">
-                            <img src="assets/images/image2.jpg" width="1600" height="1200" alt="Adultos mayores sentados en una banca del jardín bajo una enredadera de flores rojas" class="rounded object-fit-cover shadow-sm" loading="lazy" decoding="async">
+                    <div class="col-lg-5">
+                        <p class="lead text-primary-emphasis mb-4">Un santuario de tranquilidad en Marinilla, Antioquia
+                        </p>
+                        <p>A tan solo 15 minutos del casco urbano de Marinilla (Km 10 vía Marinilla – El Peñol, Vereda
+                            La Milagrosa), el Remanso ofrece:</p>
+                        <ul class="list-group shadow-sm">
+                            <li class="list-group-item"><strong class="text-primary-emphasis">Amplitud y
+                                    accesibilidad:</strong> Corredores espaciosos y seguros diseñados para la movilidad
+                                asistida.</li>
+                            <li class="list-group-item"><strong class="text-primary-emphasis">Zonas verdes y
+                                    jardines:</strong> Terapias al aire libre, aire puro y contacto diario con la
+                                naturaleza.</li>
+                            <li class="list-group-item"><strong class="text-primary-emphasis">Paz y salud
+                                    holística:</strong> Ambientes pensados para estimular la vitalidad física, mental y
+                                espiritual de nuestros residentes.</li>
+                        </ul>
+                        <!-- Map: small, inside the text column under the list.
+                             .map-frame sets its shape in css/site.css. -->
+                        <div id="mapa" class="mt-4">
+                            <div
+                                class="ratio map-frame border border-primary rounded overflow-hidden bg-white shadow-sm">
+                                <iframe
+                                    src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3966.413637294217!2d-75.2846919!3d6.2090475!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e441feb496d1a07%3A0x8096e8d75688e76f!2sAsilo%20El%20Remanso%20de%20Nuestros%20Viejos!5e0!3m2!1sen!2sus!4v1790003029741!5m2!1sen!2sus"
+                                    title="Mapa de ubicación de la Fundación Remanso de Nuestros Viejos"
+                                    class="border-0" allowfullscreen loading="lazy"
+                                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2 mt-2">
+                                <a class="btn btn-outline-primary btn-sm py-2"
+                                    href="https://maps.app.goo.gl/XptEvz6xncc6BhEy6" target="_blank"
+                                    rel="noopener noreferrer">Abrir en Google Maps</a>
+                                <a class="btn btn-outline-primary btn-sm py-2"
+                                    href="https://waze.com/ul?ll=6.2090475,-75.2846919&amp;navigate=yes" target="_blank"
+                                    rel="noopener noreferrer">Abrir en Waze</a>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="vision" class="py-5 bg-white" aria-labelledby="vision-titulo">
-            <div class="container">
-                <div class="row align-items-center g-4 g-lg-5 flex-md-row-reverse">
-                    <div class="col-md-6">
-                        <h3 id="vision-titulo" class="section-subtitle text-primary">VISIÓN</h3>
-                        <p class="mb-0">Crecer en capacidad de albergue y servicio, siendo modelo de eficacia y productividad para los ancianos, logrando la participación y acercamiento intergeneracional donde los ancianos residentes serán los artesanos de las relaciones y ejemplo de valores entre los jóvenes, niños y adultos.</p>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="ratio ratio-4x3">
-                            <img src="assets/images/image21.jpg" width="1600" height="1200" alt="Grupo de personas posando frente al edificio de dos pisos, con corredor y macetas de flores" class="rounded object-fit-cover shadow-sm" loading="lazy" decoding="async">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="objeto-social" class="py-5 bg-primary-subtle" aria-labelledby="objeto-social-titulo">
-            <div class="container">
-                <div class="row align-items-center g-4 g-lg-5">
-                    <div class="col-md-6">
-                        <h3 id="objeto-social-titulo" class="section-subtitle text-primary">OBJETO SOCIAL</h3>
-                        <p class="mb-0">Acoger desde la pedagogía del amor a los ancianos, que por necesidad y vulnerabilidad de sus derechos, requieran de un hogar donde se les satisfagan sus necesidades básicas y de bienestar, dentro de los mejores y posibles estándares de calidad.</p>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="ratio ratio-4x3">
-                            <img src="assets/images/image15.jpg" width="1024" height="768" alt="Amplio corredor con techo de madera, barandas, macetas colgantes y una banca, con vista a los jardines" class="rounded object-fit-cover shadow-sm" loading="lazy" decoding="async">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="nuestra-sede" class="py-5 bg-white">
-            <div class="container">
-                <h2 class="text-primary mb-4">Fotos de Nuestra Sede</h2>
-                <div class="row justify-content-center">
-                    <div class="col-lg-8">
-                        <div id="fotos-sede" class="carousel slide rounded overflow-hidden shadow" data-bs-interval="false" aria-label="Fotos de la sede">
+                    <div class="col-lg-7">
+                        <div id="fotos-sede" class="carousel slide rounded overflow-hidden shadow"
+                            data-bs-interval="false" role="region" aria-label="Fotos de la sede">
                             <div class="carousel-inner">
                                 <div class="carousel-item active">
                                     <div class="ratio ratio-4x3 bg-primary-subtle">
-                                        <img src="assets/images/image1.jpg" width="1600" height="1200" alt="Vista aérea del hogar campestre: un edificio alargado de techo de teja rodeado de jardines, setos y colinas verdes" class="d-block object-fit-cover">
+                                        <img src="assets/images/image1.jpg" width="1600" height="1200"
+                                            alt="Vista aérea del hogar campestre: un edificio alargado de techo de teja rodeado de jardines, setos y colinas verdes"
+                                            class="d-block object-fit-cover">
                                     </div>
                                 </div>
                                 <div class="carousel-item">
                                     <div class="ratio ratio-4x3 bg-primary-subtle">
-                                        <img src="assets/images/image18.jpg" width="1600" height="1200" alt="Vista aérea del conjunto de edificios de techo de teja, patios y jardines rodeados de colinas verdes" class="d-block object-fit-cover" loading="lazy" decoding="async">
+                                        <img src="assets/images/image18.jpg" width="1600" height="1200"
+                                            alt="Vista aérea del conjunto de edificios de techo de teja, patios y jardines rodeados de colinas verdes"
+                                            class="d-block object-fit-cover" loading="lazy" decoding="async">
                                     </div>
                                 </div>
                                 <div class="carousel-item">
                                     <div class="ratio ratio-4x3 bg-primary-subtle">
-                                        <img src="assets/images/image11.jpg" width="1024" height="768" alt="Casa de dos pisos con techo de teja, detrás de plantas de hojas rojizas y un prado verde" class="d-block object-fit-cover" loading="lazy" decoding="async">
+                                        <img src="assets/images/image11.jpg" width="1024" height="768"
+                                            alt="Casa de dos pisos con techo de teja, detrás de plantas de hojas rojizas y un prado verde"
+                                            class="d-block object-fit-cover" loading="lazy" decoding="async">
                                     </div>
                                 </div>
                                 <div class="carousel-item">
                                     <div class="ratio ratio-4x3 bg-primary-subtle">
-                                        <img src="assets/images/image7.jpg" width="1024" height="768" alt="Salón decorado con dibujos infantiles y un cartel de «Bienvenidos a clases», donde tres personas conversan" class="d-block object-fit-cover" loading="lazy" decoding="async">
+                                        <img src="assets/images/image7.jpg" width="1024" height="768"
+                                            alt="Salón decorado con dibujos infantiles y un cartel de «Bienvenidos a clases», donde tres personas conversan"
+                                            class="d-block object-fit-cover" loading="lazy" decoding="async">
                                     </div>
                                 </div>
                                 <div class="carousel-item">
                                     <div class="ratio ratio-4x3 bg-primary-subtle">
-                                        <img src="assets/images/image8.jpg" width="1024" height="768" alt="Salón con pupitres, estantes con libros y un cartel de «Bienvenidos a clases»" class="d-block object-fit-cover" loading="lazy" decoding="async">
+                                        <img src="assets/images/image8.jpg" width="1024" height="768"
+                                            alt="Salón con pupitres, estantes con libros y un cartel de «Bienvenidos a clases»"
+                                            class="d-block object-fit-cover" loading="lazy" decoding="async">
                                     </div>
                                 </div>
                                 <div class="carousel-item">
                                     <div class="ratio ratio-4x3 bg-primary-subtle">
-                                        <img src="assets/images/image23.jpg" width="1024" height="768" alt="Interior de una sala con biblioteca, mesas, pupitres, un mueble de madera y un cartel de «Palabras mágicas»" class="d-block object-fit-cover" loading="lazy" decoding="async">
+                                        <img src="assets/images/image23.jpg" width="1024" height="768"
+                                            alt="Interior de una sala con biblioteca, mesas, pupitres, un mueble de madera y un cartel de «Palabras mágicas»"
+                                            class="d-block object-fit-cover" loading="lazy" decoding="async">
                                     </div>
                                 </div>
                                 <div class="carousel-item">
                                     <div class="ratio ratio-4x3 bg-primary-subtle">
-                                        <img src="assets/images/image19.jpg" width="1024" height="768" alt="Zona verde con una mesa y sillas blancas, un macizo de flores y un kiosco al fondo" class="d-block object-fit-cover" loading="lazy" decoding="async">
+                                        <img src="assets/images/image19.jpg" width="1024" height="768"
+                                            alt="Zona verde con una mesa y sillas blancas, un macizo de flores y un kiosco al fondo"
+                                            class="d-block object-fit-cover" loading="lazy" decoding="async">
                                     </div>
                                 </div>
                                 <div class="carousel-item">
                                     <div class="ratio ratio-4x3 bg-primary-subtle">
-                                        <img src="assets/images/image13.jpg" width="1024" height="768" alt="Fachada blanca de dos pisos con techo de teja y un corredor con mesas y sillas" class="d-block object-fit-cover" loading="lazy" decoding="async">
+                                        <img src="assets/images/image13.jpg" width="1024" height="768"
+                                            alt="Fachada blanca de dos pisos con techo de teja y un corredor con mesas y sillas"
+                                            class="d-block object-fit-cover" loading="lazy" decoding="async">
                                     </div>
                                 </div>
                                 <div class="carousel-item">
                                     <div class="ratio ratio-4x3 bg-primary-subtle">
-                                        <img src="assets/images/image20.jpg" width="1024" height="768" alt="Terreno verde cercado, con árboles y vista a las montañas" class="d-block object-fit-cover" loading="lazy" decoding="async">
+                                        <img src="assets/images/image20.jpg" width="1024" height="768"
+                                            alt="Terreno verde cercado, con árboles y vista a las montañas"
+                                            class="d-block object-fit-cover" loading="lazy" decoding="async">
                                     </div>
                                 </div>
                                 <div class="carousel-item">
                                     <div class="ratio ratio-4x3 bg-primary-subtle">
-                                        <img src="assets/images/image16.jpg" width="1024" height="768" alt="Vista desde el corredor hacia las colinas, un seto verde y tejados cercanos" class="d-block object-fit-cover" loading="lazy" decoding="async">
+                                        <img src="assets/images/image16.jpg" width="1024" height="768"
+                                            alt="Vista desde el corredor hacia las colinas, un seto verde y tejados cercanos"
+                                            class="d-block object-fit-cover" loading="lazy" decoding="async">
                                     </div>
                                 </div>
                                 <div class="carousel-item">
                                     <div class="ratio ratio-4x3 bg-primary-subtle">
-                                        <img src="assets/images/image3.jpg" width="1024" height="768" alt="Zona verde del hogar con plantas de hojas rojizas, sillas y mesa blancas, y un kiosco al fondo" class="d-block object-fit-cover" loading="lazy" decoding="async">
+                                        <img src="assets/images/image3.jpg" width="1024" height="768"
+                                            alt="Zona verde del hogar con plantas de hojas rojizas, sillas y mesa blancas, y un kiosco al fondo"
+                                            class="d-block object-fit-cover" loading="lazy" decoding="async">
                                     </div>
                                 </div>
                                 <div class="carousel-item">
                                     <div class="ratio ratio-4x3 bg-primary-subtle">
-                                        <img src="assets/images/image9.jpg" width="1024" height="768" alt="Fachada de una casa de una planta con corredor, palmas y un camino de baldosas de colores" class="d-block object-fit-cover" loading="lazy" decoding="async">
+                                        <img src="assets/images/image9.jpg" width="1024" height="768"
+                                            alt="Fachada de una casa de una planta con corredor, palmas y un camino de baldosas de colores"
+                                            class="d-block object-fit-cover" loading="lazy" decoding="async">
                                     </div>
                                 </div>
                                 <div class="carousel-item">
                                     <div class="ratio ratio-4x3 bg-primary-subtle">
-                                        <img src="assets/images/image17.jpg" width="1600" height="1200" alt="Vista aérea de los techos de teja y del corredor con macetas de flores; una persona lava el andén con una manguera" class="d-block object-fit-cover" loading="lazy" decoding="async">
+                                        <img src="assets/images/image17.jpg" width="1600" height="1200"
+                                            alt="Vista aérea de los techos de teja y del corredor con macetas de flores; una persona lava el andén con una manguera"
+                                            class="d-block object-fit-cover" loading="lazy" decoding="async">
                                     </div>
                                 </div>
                                 <div class="carousel-item">
                                     <div class="ratio ratio-4x3 bg-primary-subtle">
-                                        <img src="assets/images/image14.jpg" width="1600" height="1200" alt="Vista aérea de un patio empedrado con una fuente, rodeado por los techos de teja del hogar y con personas sentadas" class="d-block object-fit-cover" loading="lazy" decoding="async">
+                                        <img src="assets/images/image14.jpg" width="1600" height="1200"
+                                            alt="Vista aérea de un patio empedrado con una fuente, rodeado por los techos de teja del hogar y con personas sentadas"
+                                            class="d-block object-fit-cover" loading="lazy" decoding="async">
                                     </div>
                                 </div>
                             </div>
-                            <button class="carousel-control-prev" type="button" data-bs-target="#fotos-sede" data-bs-slide="prev">
+                            <button class="carousel-control-prev" type="button" data-bs-target="#fotos-sede"
+                                data-bs-slide="prev">
                                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                                 <span class="visually-hidden">Anterior</span>
                             </button>
-                            <button class="carousel-control-next" type="button" data-bs-target="#fotos-sede" data-bs-slide="next">
+                            <button class="carousel-control-next" type="button" data-bs-target="#fotos-sede"
+                                data-bs-slide="next">
                                 <span class="carousel-control-next-icon" aria-hidden="true"></span>
                                 <span class="visually-hidden">Siguiente</span>
                             </button>
@@ -219,71 +356,87 @@
             </div>
         </section>
 
-        <section id="historia" class="py-5 bg-primary-subtle">
+        <section id="aldea-da-vida" class="py-5 bg-white" aria-label="Espirales de vida">
             <div class="container">
                 <div class="row g-4 align-items-center">
                     <div class="col-md-12">
                         <div class="table-responsive">
-                            <table class="table align-middle m-0 p-0 d-none d-md-table">
+                            <table class="table align-middle m-0 p-0 d-none d-md-table" role="presentation">
                                 <tbody>
                                     <tr>
                                         <td rowspan="4" class="p-0">
-                                            <img src="assets/images/image22a.jpg" height="800"  alt="Monseñor Francisco Hernández Giraldo" class="img-fluid" loading="lazy" decoding="async">
+                                            <img src="assets/images/image22a.jpg" width="769" height="725"
+                                                alt="Monseñor Francisco Hernández Giraldo" class="img-fluid"
+                                                loading="lazy" decoding="async">
                                         </td>
-                                        <td colspan="2" class="p-2 text-center" style="background-color: #e6870b; color: #fff;">
-                                            <span class="fs-4 fs-md-4 fw-semibold lh-sm">En las manos de nuestros viejos esta el amor y la sabiduría, en las de nuestros niños y jóvenes el futuro de un país en paz,</span>
+                                        <td colspan="2" class="p-2 text-center poster-orange">
+                                            <span class="fs-4 fw-semibold lh-sm">En las manos de nuestros viejos
+                                                esta el amor y la sabiduría, en las de nuestros niños y jóvenes el
+                                                futuro de un país en paz,</span>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td class="p-2 text-center" style="background-color: #fdc313; ">
-                                            <span class="fs-3 fw-semibold lh-sm">Y en ti, la solidaridad que ellos necesitan.</span>
+                                        <td class="p-2 text-center poster-yellow">
+                                            <span class="fs-3 fw-semibold lh-sm">Y en ti, la solidaridad que ellos
+                                                necesitan.</span>
                                         </td>
                                         <td rowspan="2" class="p-0">
-                                            <img src="assets/images/image22c.jpg" height="200" alt="Manos de Ayuda" class="img-fluid" loading="lazy" decoding="async">
+                                            <img src="assets/images/image22c.jpg" width="391" height="300" alt="Manos de Ayuda"
+                                                class="img-fluid" loading="lazy" decoding="async">
                                         </td>
                                     </tr>
                                     <tr>
                                         <td class="p-0">
-                                            <img src="assets/images/image22b.jpg" height="200" alt="Niños con Adultos" class="img-fluid" loading="lazy" decoding="async">
-                                        </td>                                        
+                                            <img src="assets/images/image22b.jpg" width="991" height="202" alt="Niños con Adultos"
+                                                class="img-fluid" loading="lazy" decoding="async">
+                                        </td>
                                     </tr>
                                     <tr>
-                                        <td colspan="2" class="p-2 text-center" style="background-color: #e6870b; color: #fff;">
-                                            <span class="fs-3 fw-semibold lh-sm">INFORMES:<br>562.49.69  -  313.652.58.41  -  310.444.90.58</span>
+                                        <td colspan="2" class="p-2 text-center poster-orange">
+                                            <span class="fs-3 fw-semibold lh-sm">INFORMES:<br>562.49.69 - 313.652.58.41
+                                                - 310.444.90.58</span>
                                         </td>
                                     </tr>
                                 </tbody>
                             </table>
-                            <table class="table align-middle m-0 p-0 d-table d-md-none">
+                            <table class="table align-middle m-0 p-0 d-table d-md-none" role="presentation">
                                 <tbody>
                                     <tr>
                                         <td class="p-0">
-                                            <img src="assets/images/image22a.jpg" width="800" alt="Monseñor Francisco Hernández Giraldo" class="d-block img-fluid w-100 h-auto" loading="lazy" decoding="async">
+                                            <img src="assets/images/image22a.jpg" width="769" height="725"
+                                                alt="Monseñor Francisco Hernández Giraldo"
+                                                class="d-block img-fluid w-100 h-auto" loading="lazy" decoding="async">
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td class="p-2 text-center" style="background-color: #e6870b; color: #fff;">
-                                            <span class="d-block fs-4 fw-semibold lh-sm">En las manos de nuestros viejos esta el amor y la sabiduría, en las de nuestros niños y jóvenes el futuro de un país en paz,</span>
+                                        <td class="p-2 text-center poster-orange">
+                                            <span class="d-block fs-4 fw-semibold lh-sm">En las manos de nuestros viejos
+                                                esta el amor y la sabiduría, en las de nuestros niños y jóvenes el
+                                                futuro de un país en paz,</span>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td class="p-2 text-center" style="background-color: #fdc313;">
-                                            <span class="d-block fs-4 fw-semibold lh-sm">Y en ti, la solidaridad que ellos necesitan.</span>
+                                        <td class="p-2 text-center poster-yellow">
+                                            <span class="d-block fs-4 fw-semibold lh-sm">Y en ti, la solidaridad que
+                                                ellos necesitan.</span>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td class="p-0">
-                                            <img src="assets/images/image22c.jpg" height="200" alt="Manos de Ayuda" class="d-block img-fluid w-100 h-auto" loading="lazy" decoding="async">
+                                            <img src="assets/images/image22c.jpg" width="391" height="300" alt="Manos de Ayuda"
+                                                class="d-block img-fluid w-100 h-auto" loading="lazy" decoding="async">
                                         </td>
                                     </tr>
                                     <tr>
                                         <td class="p-0">
-                                            <img src="assets/images/image22b.jpg" height="200" alt="Niños con Adultos" class="d-block img-fluid w-100 h-auto" loading="lazy" decoding="async">
+                                            <img src="assets/images/image22b.jpg" width="991" height="202" alt="Niños con Adultos"
+                                                class="d-block img-fluid w-100 h-auto" loading="lazy" decoding="async">
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td class="p-2 text-center" style="background-color: #e6870b; color: #fff;">
-                                            <span class="d-block fs-4 fw-semibold lh-sm">INFORMES:<br>562.49.69 - 313.652.58.41 - 310.444.90.58</span>
+                                        <td class="p-2 text-center poster-orange">
+                                            <span class="d-block fs-4 fw-semibold lh-sm">INFORMES:<br>562.49.69 -
+                                                313.652.58.41 - 310.444.90.58</span>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -300,13 +453,25 @@
                 <h2 class="text-primary mb-4">Historia</h2>
                 <div class="row g-4 align-items-center">
                     <div class="col-md-7">
-                        <p>Monseñor Francisco Hernández Giraldo, líder carismático, con especial sensibilidad hacia los más pobres entre los pobres y en ellos los ancianos abandonados, funda el Remanso de Nuestros Viejos en 1.988.</p>
-                        <p>La fundación inicia labores con cuatro ancianos, en una finca de su propiedad, que donó para los ancianos más necesitados.</p>
-                        <p>Desde entonces ha venido creciendo y mejorando su infraestructura en el marco de las Leyes 1251 de 2008, 1276 de 2009, 1315 de 2009 y resolución 8333 de 2004 que regulan la prestación de servicios Gerontológicos en Colombia, actualmente se tiene una capacidad instalada para atender 50 adultos Mayores de ambos sexos, lo que se ha logrado con planes de mejoramiento que día a día se implementan contando con la solidaridad de empresas y personas de gran corazón.</p>
-                        <p>Está liderada por un nutrido grupo de Gerontólog@s y otros profesionales, quienes prestan su servicio como Voluntarios, además cuenta con una planta de cargos según el requerimiento, vinculados mediante contrato laboral y por prestación de servicios.</p>
+                        <p>Monseñor Francisco Hernández Giraldo, líder carismático, con especial sensibilidad hacia los
+                            más pobres entre los pobres y en ellos los ancianos abandonados, funda el Remanso de
+                            Nuestros Viejos en 1.988.</p>
+                        <p>La fundación inicia labores con cuatro ancianos, en una finca de su propiedad, que donó para
+                            los ancianos más necesitados.</p>
+                        <p>Desde entonces ha venido creciendo y mejorando su infraestructura en el marco de las Leyes
+                            1251 de 2008, 1276 de 2009, 1315 de 2009 y resolución 8333 de 2004 que regulan la prestación
+                            de servicios Gerontológicos en Colombia, actualmente se tiene una capacidad instalada para
+                            atender 50 adultos Mayores de ambos sexos, lo que se ha logrado con planes de mejoramiento
+                            que día a día se implementan contando con la solidaridad de empresas y personas de gran
+                            corazón.</p>
+                        <p>Está liderada por un nutrido grupo de Gerontólog@s y otros profesionales, quienes prestan su
+                            servicio como Voluntarios, además cuenta con una planta de cargos según el requerimiento,
+                            vinculados mediante contrato laboral y por prestación de servicios.</p>
                     </div>
                     <div class="col-md-5">
-                        <img src="assets/images/image5.jpg" width="960" height="960" alt="Grupo de personas posando sonrientes en el jardín del hogar, con un perro en primer plano" class="img-fluid rounded shadow-sm" loading="lazy" decoding="async">
+                        <img src="assets/images/image5.jpg" width="960" height="960"
+                            alt="Grupo de personas posando sonrientes en el jardín del hogar, con un perro en primer plano"
+                            class="img-fluid rounded shadow-sm" loading="lazy" decoding="async">
                     </div>
                 </div>
             </div>
@@ -314,29 +479,131 @@
 
         <section id="done-aqui" class="py-5 bg-white">
             <div class="container">
-                <h2 class="text-primary mb-4">Done Aquí</h2>
-                <div class="row row-cols-1 row-cols-md-3 g-4">
+                <!-- WhatsApp icon (Bootstrap Icons, MIT), defined once and reused by the three buttons below with <use> -->
+                <svg class="d-none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <symbol id="icono-whatsapp" viewBox="0 0 16 16" fill="currentColor">
+                        <path
+                            d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
+                    </symbol>
+                </svg>
+                <h2 class="text-primary mb-4">CÓMO AYUDAR: SÉ PARTE DEL REMANSO</h2>
+
+                <!--
+                  WhatsApp buttons (Plan Padrino, Proyectos and Voluntario): the number is not defined yet.
+                  Replace REEMPLAZAR-CELULAR in the three wa.me links below with the WhatsApp number in
+                  international format, digits only (57 + the 10-digit cell number, for example 573001234567).
+                -->
+                <!-- Three options side by side from lg, like a plan comparison: green header, intro,
+                     list of what each one includes, and the button pinned to the bottom of the card. -->
+                <div class="row row-cols-1 row-cols-lg-3 g-4">
                     <div class="col">
                         <div class="card h-100 border-primary shadow-sm">
-                            <div class="card-body">
-                                <h3 class="card-title h4 text-primary">PLAN PADRINO</h3>
-                                <p class="card-text">Programa de participación comunitaria y movilización social cuyo objetivo es apoyar a un anciano carente de recursos para que sea atendido en el Remanso de Nuestros Viejos en igualdad de condiciones, a quienes no pueden solventarse económicamente.</p>
+                            <div
+                                class="card-header option-header bg-primary text-white text-center py-3 d-flex align-items-center justify-content-center">
+                                <h3 class="h4 mb-0">
+                                    <span class="d-block fs-6 fw-normal mb-1">OPCIÓN A</span>
+                                    PLAN PADRINO
+                                    <span class="d-block fs-6 fw-normal mt-1">«Adopta el corazón de un abuelito»</span>
+                                </h3>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <p>Muchos de nuestros residentes carecen de familia o de recursos para solventar sus
+                                    cuidados diarios. Al vincularte al Plan Padrino, apadrinas a un adulto mayor
+                                    asegurando su estadía digna, medicación, nutrición y afecto.</p>
+                                <ul class="list-group list-group-flush mb-4">
+                                    <li class="list-group-item px-0">
+                                        <strong class="d-block text-primary-emphasis">Padrino Amor</strong>
+                                        <span class="d-block fs-5 fw-bold text-primary">$50.000 COP / mes</span>
+                                        Suplementos nutricionales, pañales y artículos de aseo personal.
+                                    </li>
+                                    <li class="list-group-item px-0">
+                                        <strong class="d-block text-primary-emphasis">Padrino Salud</strong>
+                                        <span class="d-block fs-5 fw-bold text-primary">$100.000 COP / mes</span>
+                                        Medicamentos, atención médica especializada y terapias cognitivas.
+                                    </li>
+                                    <li class="list-group-item px-0">
+                                        <strong class="d-block text-primary-emphasis">Padrino Hogar</strong>
+                                        <span class="d-block fs-5 fw-bold text-primary">$200.000 COP / mes</span>
+                                        Alimentación completa, cuidados integrales y sostenimiento mensual.
+                                    </li>
+                                    <li class="list-group-item px-0">
+                                        <strong class="d-block text-primary-emphasis">Aporte Libre</strong>
+                                        <span class="d-block fs-5 fw-bold text-primary">Elige tu monto</span>
+                                        Toda semilla de generosidad marca una gran diferencia.
+                                    </li>
+                                </ul>
+                                <a class="btn btn-primary btn-lg mt-auto d-flex align-items-center justify-content-center gap-2"
+                                    href="https://wa.me/REEMPLAZAR-CELULAR?text=Hola%2C%20quiero%20ser%20parte%20del%20Plan%20Padrino%20del%20Remanso%20de%20Nuestros%20Viejos"
+                                    target="_blank" rel="noopener noreferrer"><svg class="icon-whatsapp flex-shrink-0"
+                                        width="24" height="24" aria-hidden="true" focusable="false">
+                                        <use href="#icono-whatsapp"></use>
+                                    </svg><span>Vincularme al Plan Padrino</span></a>
                             </div>
                         </div>
                     </div>
                     <div class="col">
                         <div class="card h-100 border-primary shadow-sm">
-                            <div class="card-body">
-                                <h3 class="card-title h4 text-primary">PROYECTOS DE INFRAESTRUCTURA Y DOTACIÓN</h3>
-                                <p class="card-text">Son Proyectos de mantenimiento y mejoramiento locativo que contribuyen al bienestar de los ancianos.</p>
+                            <div
+                                class="card-header option-header bg-primary text-white text-center py-3 d-flex align-items-center justify-content-center">
+                                <h3 class="h4 mb-0">
+                                    <span class="d-block fs-6 fw-normal mb-1">OPCIÓN B</span>
+                                    PROYECTOS DE INFRAESTRUCTURA Y DOTACIÓN
+                                </h3>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <p>Nos esforzamos a diario por mantener nuestras instalaciones seguras y cómodas. Puedes
+                                    donar en especie o apoyar económicamente proyectos prioritarios como:</p>
+                                <ul class="list-group list-group-flush mb-4">
+                                    <li class="list-group-item px-0"><strong
+                                            class="d-block text-primary-emphasis">Dotación médica y ortopédica</strong>
+                                        Camas hospitalarias, sillas de ruedas, barandas de seguridad y colchones
+                                        antiescaras.</li>
+                                    <li class="list-group-item px-0"><strong
+                                            class="d-block text-primary-emphasis">Adecuación locativa</strong> Pisos
+                                        antideslizantes, iluminación LED, techos y pintura de dormitorios.</li>
+                                    <li class="list-group-item px-0"><strong
+                                            class="d-block text-primary-emphasis">Huerta y áreas comunes</strong>
+                                        Herramientas para la huerta terapéutica, mesas para manualidades y silletería
+                                        ergonómica.</li>
+                                </ul>
+                                <a class="btn btn-primary btn-lg mt-auto d-flex align-items-center justify-content-center gap-2"
+                                    href="https://wa.me/REEMPLAZAR-CELULAR?text=Hola%2C%20quiero%20apoyar%20un%20proyecto%20del%20Remanso%20de%20Nuestros%20Viejos"
+                                    target="_blank" rel="noopener noreferrer"><svg class="icon-whatsapp flex-shrink-0"
+                                        width="24" height="24" aria-hidden="true" focusable="false">
+                                        <use href="#icono-whatsapp"></use>
+                                    </svg><span>Quiero Apoyar un Proyecto</span></a>
                             </div>
                         </div>
                     </div>
                     <div class="col">
                         <div class="card h-100 border-primary shadow-sm">
-                            <div class="card-body">
-                                <h3 class="card-title h4 text-primary">PROYECTOS TERAPÉUTICOS EDUCATIVOS Y CULTURALES</h3>
-                                <p class="card-text">Son Programas para el mejor-estar de la población de adultos en su diario vivir.</p>
+                            <div
+                                class="card-header option-header bg-primary text-white text-center py-3 d-flex align-items-center justify-content-center">
+                                <h3 class="h4 mb-0">
+                                    <span class="d-block fs-6 fw-normal mb-1">OPCIÓN C</span>
+                                    VOLUNTARIADO Y TALLERES VITALES
+                                </h3>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <p>El tiempo y el talento son las donaciones más valiosas para nuestros viejos.</p>
+                                <ul class="list-group list-group-flush mb-4">
+                                    <li class="list-group-item px-0"><strong
+                                            class="d-block text-primary-emphasis">Profesionales de la salud</strong>
+                                        Médicos, fisioterapeutas, psicólogos, enfermeros y odontólogos.</li>
+                                    <li class="list-group-item px-0"><strong
+                                            class="d-block text-primary-emphasis">Cultura y recreación</strong> Músicos,
+                                        artesanos, talleristas de lectura, baile o manualidades.</li>
+                                    <li class="list-group-item px-0"><strong
+                                            class="d-block text-primary-emphasis">Acompañamiento
+                                            intergeneracional</strong> Grupos estudiantiles y juveniles para tardes de
+                                        diálogo, juegos de mesa y escucha activa.</li>
+                                </ul>
+                                <a class="btn btn-primary btn-lg mt-auto d-flex align-items-center justify-content-center gap-2"
+                                    href="https://wa.me/REEMPLAZAR-CELULAR?text=Hola%2C%20quiero%20ser%20voluntario%20en%20el%20Remanso%20de%20Nuestros%20Viejos"
+                                    target="_blank" rel="noopener noreferrer"><svg class="icon-whatsapp flex-shrink-0"
+                                        width="24" height="24" aria-hidden="true" focusable="false">
+                                        <use href="#icono-whatsapp"></use>
+                                    </svg><span>Quiero ser Voluntario</span></a>
                             </div>
                         </div>
                     </div>
@@ -344,54 +611,72 @@
             </div>
         </section>
 
-        <section id="benefactores" class="py-5 bg-primary-subtle">
+
+        <!--
+          Wompi donation section: the main call to action. A white card on a light green band.
+          It reuses client copy for the heading and the sentence under it.
+          The payment link is not active yet. To turn it on:
+            1. In comercios.wompi.co create a payment link ("link de pago") with no fixed
+               amount and multiple use, so each donor types the amount.
+            2. Replace REEMPLAZAR-ID with that link's id in the three hrefs that have it:
+               the one below and the two "Donar Ahora" buttons in the navbar.
+          Do not use the Wompi widget or web checkout form here: they need an integrity
+          signature made with a secret key on a server, and this site has no server.
+        -->
+        <section id="donar-wompi" class="py-5 bg-primary-subtle" aria-labelledby="donar-titulo">
             <div class="container">
-                <h2 class="text-primary mb-4">BENEFACTORES</h2>
-                <div class="row align-items-center g-4 g-lg-5">
-                    <div class="col-md-5">
-                        <div class="ratio ratio-4x3">
-                            <img src="assets/images/image12.jpg" width="1024" height="768" alt="Salón con pupitres, tablero, decoraciones coloridas en la pared y una biblioteca" class="rounded object-fit-cover shadow-sm" loading="lazy" decoding="async">
-                        </div>
-                    </div>
-                    <div class="col-md-7">
-                        <ul class="list-group shadow-sm">
-                            <li class="list-group-item">CARNES CASA BLANCA</li>
-                            <li class="list-group-item">MKT MERCADEO SAS.</li>
-                            <li class="list-group-item">CARNELY.</li>
-                            <li class="list-group-item">KOBA REGIONAL ORIENTE</li>
-                            <li class="list-group-item">SACIAR BANCO DE ALIMENTOS.</li>
-                            <li class="list-group-item">CORPORACIÓN ACCIÓN SOCIAL CATÓLICA de Medellín</li>
-                            <li class="list-group-item">CORPORACIÓN NUEVOS SENDEROS</li>
-                            <li class="list-group-item">COLONIA DE CONCEPCIÓN</li>
-                            <li class="list-group-item">COLONIA DE MARINILLA, FUNDASERNA.</li>
-                            <li class="list-group-item">INVERSIONES TRT</li>
-                        </ul>
+                <div class="donate-card card border-0 shadow rounded-4 mx-auto text-center">
+                    <div class="card-body p-4 p-md-5">
+                        <p class="display-5 lh-1 mb-3" aria-hidden="true">❤️</p>
+                        <h2 id="donar-titulo" class="h3 text-primary mb-3">Toda semilla de generosidad marca una gran
+                            diferencia.</h2>
+                        <p class="lead mb-4">Dignidad, amor y compañía para nuestros adultos mayores en Marinilla,
+                            Antioquia.</p>
+                        <a class="donate-btn btn btn-primary btn-lg rounded-pill px-5"
+                            href="https://checkout.wompi.co/l/REEMPLAZAR-ID" target="_blank"
+                            rel="noopener noreferrer">Donar Ahora</a>
+                        <p class="small text-body-secondary mt-4 mb-0">
+                            Plataforma de pago
+                            <img src="assets/images/wompi-logo.png" width="445" height="110" alt="Wompi"
+                                class="wompi-logo-inline mx-1" loading="lazy" decoding="async">
+                            · Una idea de Bancolombia
+                        </p>
                     </div>
                 </div>
             </div>
         </section>
+
+
 
         <section id="marco-legal" class="py-5 bg-white">
             <div class="container">
-                <h2 class="text-primary mb-4">Marco Legal</h2>
+                <h2 class="text-primary mb-4">TRANSPARENCIA Y MARCO JURÍDICO</h2>
                 <div class="card border-primary shadow-sm">
                     <div class="card-body">
                         <dl class="row mb-0">
-                            <dt class="col-sm-4 text-primary">Nombre y razón Social</dt>
+                            <dt class="col-sm-4 text-primary">Razón Social</dt>
                             <dd class="col-sm-8">Fundación Remanso de Nuestros Viejos</dd>
-                            <dt class="col-sm-4 text-primary">Organización Jurídica</dt>
-                            <dd class="col-sm-8">Entidad sin ánimo de lucro</dd>
-                            <dt class="col-sm-4 text-primary">Categoría</dt>
-                            <dd class="col-sm-8">Persona Jurídica Principal</dd>
+                            <dt class="col-sm-4 text-primary">Naturaleza Jurídica</dt>
+                            <dd class="col-sm-8">Entidad Sin Ánimo de Lucro (ESAL) - Régimen Tributario Especial</dd>
                             <dt class="col-sm-4 text-primary">NIT</dt>
-                            <dd class="col-sm-8">800056695-1</dd>
-                            <dt class="col-sm-4 text-primary">ADMINISTRACIÓN DIAN</dt>
-                            <dd class="col-sm-8">Medellín</dd>
-                            <dt class="col-sm-4 text-primary">DOMICILIO</dt>
-                            <dd class="col-sm-8">Marinilla.</dd>
-                            <dt class="col-sm-4 text-primary">INSCRIPCIÓN NO</dt>
+                            <dd class="col-sm-8">800.056.695-1</dd>
+                            <dt class="col-sm-4 text-primary">Registro / Inscripción No.</dt>
                             <dd class="col-sm-8">S0500473</dd>
+                            <dt class="col-sm-4 text-primary">Supervisión / DIAN</dt>
+                            <dd class="col-sm-8">Administración DIAN Medellín</dd>
+                            <dt class="col-sm-4 text-primary">Domicilio</dt>
+                            <dd class="col-sm-8 mb-0">Marinilla, Antioquia.</dd>
                         </dl>
+                        <!--
+                          RUT download (not active yet, so it is hidden: the PDF has not been provided).
+                          To turn it on:
+                            1. Save the foundation's RUT as assets/docs/rut.pdf
+                            2. Delete the word "hidden" from the <p> below.
+                        -->
+                        <p class="mt-4 mb-0" hidden>
+                            <a class="btn btn-outline-primary" href="assets/docs/rut.pdf" target="_blank"
+                                rel="noopener">Ver RUT (PDF)</a>
+                        </p>
                     </div>
                 </div>
             </div>
@@ -403,22 +688,38 @@
             <div class="container">
                 <div class="row g-4 g-lg-5 align-items-center text-center text-md-start">
                     <div class="col-md-4 col-lg-3">
-                        <img src="assets/images/logo-sm.png" width="360" height="308" alt="Fundación Remanso de Nuestros Viejos" class="logo-footer" loading="lazy" decoding="async">
+                        <img src="assets/images/logo-sm.png" width="360" height="308"
+                            alt="Fundación Remanso de Nuestros Viejos" class="logo-footer" loading="lazy"
+                            decoding="async">
                     </div>
-                    <div class="col-md-8 col-lg-5">
-                        <h2 class="h4 text-primary mb-3">Contáctenos</h2>
+                    <div class="col-md-8 col-lg-9">
+                        <h2 class="h4 text-primary mb-3">Ven a visitarnos o ponte en contacto con nosotros</h2>
                         <address class="mb-0">
-                            <p class="mb-1"><a href="https://maps.app.goo.gl/UfwT2R4uTAmdFZrm8" target="_blank" rel="noopener">Vereda La Milagrosa, Municipio de Marinilla kilómetro 10 de la carretera que de Marinilla conduce a El Peñol.</a><br>Email: <a class="d-inline-block py-2" href="mailto:oscargomezgi@hotmail.com">oscargomezgi@hotmail.com</a></p>
-                            <p class="mb-1">Teléfono: 562 49-69</p>
-                            <p class="mb-1">Celular: <a class="d-inline-block py-2" href="tel:+573136525841">313 652 5841</a></p>
+                            <p class="mb-2">Dirección: <a class="d-inline-block py-2"
+                                    href="https://maps.app.goo.gl/UfwT2R4uTAmdFZrm8" target="_blank"
+                                    rel="noopener noreferrer">Vereda La Milagrosa, Km 10 vía Marinilla – El Peñol,
+                                    Marinilla, Antioquia.</a></p>
+                            <p class="fw-semibold text-primary-emphasis mb-0">Atención al Donante:</p>
+                            <!--
+                              WhatsApp line (hidden: the number is not defined yet). To turn it on, replace
+                              REEMPLAZAR-CELULAR in the href (57 + the 10-digit number, digits only), write the
+                              number as the link text, and delete the word "hidden". Then decide whether the
+                              "Celular" line below is still needed.
+                            -->
+                            <p class="mb-0" hidden>Celular / WhatsApp: <a class="d-inline-block py-2"
+                                    href="https://wa.me/REEMPLAZAR-CELULAR" target="_blank"
+                                    rel="noopener noreferrer">REEMPLAZAR-CELULAR</a></p>
+                            <p class="mb-0">Celular: <a class="d-inline-block py-2" href="tel:+573136525841">313 652
+                                    5841</a></p>
+                            <p class="mb-0">Teléfono fijo: <a class="d-inline-block py-2" href="tel:+576045624969">(604)
+                                    562 49 69</a></p>
+                            <p class="mb-2">Correo electrónico: <a class="d-inline-block py-2"
+                                    href="mailto:remansodenuestrosviejos@gmail.com">remansodenuestrosviejos@gmail.com</a>
+                            </p>
+                            <p class="mb-0">Horarios de visita: Lunes a domingo previa coordinación telefónica.</p>
                         </address>
                     </div>
-                    <div class="col-12 col-lg-4" id="mapa">
-                        <div class="ratio ratio-4x3 border border-primary rounded bg-white">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3966.413637294217!2d-75.2846919!3d6.2090475!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e441feb496d1a07%3A0x8096e8d75688e76f!2sAsilo%20El%20Remanso%20de%20Nuestros%20Viejos!5e0!3m2!1sen!2sus!4v1790003029741!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                        </div>
-                        <a class="d-inline-block py-2" href="https://maps.app.goo.gl/XptEvz6xncc6BhEy6" target="_blank" rel="noopener">Abrir en Google Maps</a>
-                    </div>
+
                 </div>
             </div>
         </div>
@@ -428,6 +729,16 @@
             </div>
         </div>
     </footer>
+
+    <!-- Floating WhatsApp button, bottom right on every screen size. Same REEMPLAZAR-CELULAR
+         placeholder as the other WhatsApp links. The icon is the <symbol> defined in #done-aqui. -->
+    <a class="whatsapp-float position-fixed bottom-0 end-0 m-3 d-flex align-items-center justify-content-center rounded-circle text-white shadow"
+        href="https://wa.me/REEMPLAZAR-CELULAR" target="_blank" rel="noopener noreferrer"
+        aria-label="Chatear por WhatsApp" title="Chatear por WhatsApp">
+        <svg width="32" height="32" aria-hidden="true" focusable="false">
+            <use href="#icono-whatsapp"></use>
+        </svg>
+    </a>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
